@@ -9,7 +9,7 @@ from pathlib import Path
 
 import homeassistant
 
-COMPONENTS = ["bluetooth", "usb", "http", "frontend", "lovelace"]
+COMPONENTS = ["bluetooth", "usb", "hassio", "http", "frontend", "lovelace"]
 
 root = Path(homeassistant.__file__).parent / "components"
 for component in COMPONENTS:
