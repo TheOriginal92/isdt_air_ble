@@ -18,14 +18,22 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .battair_entities import async_setup_sensors as async_setup_battair
 from .const import (
+    MASS2_SCHEDULE_PORT_COUNT,
+    MASS2_SCHEDULE_STATE_FORCED,
+    MASS2_SCHEDULE_STATE_OFF,
+    MASS2_SCHEDULE_STATE_ON,
+    MASS2_SCHEDULE_STATE_WAITING,
     DOMAIN,
+    is_battair_entry,
     AdapterProtocol,
     ChargeSessionAction,
     DeviceType,
     charge_session_action,
     get_port_count,
     get_port_labels,
+    cell_voltages_enabled_by_default,
     supports_cell_voltages,
     supports_charge_settings,
     supports_energy,
@@ -42,6 +50,10 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass, entry, async_add_entities):
     """Set up ISDT sensor entities from a config entry."""
+    if is_battair_entry(entry):
+        await async_setup_battair(hass, entry, async_add_entities)
+        return
+
     coordinator = hass.data[DOMAIN][entry.entry_id]
 
     entities = [ISDTC4RSSISensor(coordinator)]
@@ -179,7 +191,7 @@ def _setup_charger_sensors(coordinator, entities):
                 ]
             )
 
-        # A8 Air doesn't support individual cell voltage monitoring
+        # No per-cell voltages on round-cell and camera chargers
         if supports_cell_voltages(coordinator.model):
             for cell_idx in range(16):
                 entities.append(
@@ -212,6 +224,8 @@ def _setup_adapter_sensors(coordinator, entities):
             entities.append(ISDTPS200EnergySensor(coordinator, port, port_num))
         else:
             entities.append(ISDTMASS2ProtocolSensor(coordinator, port, port_num))
+            if port_num <= MASS2_SCHEDULE_PORT_COUNT:
+                entities.append(ISDTMASS2ScheduleStateSensor(coordinator, port, port_num))
         # Port status overview → main device
         entities.append(ISDTMASS2PortStatusSensor(coordinator, port, port_num))
 
@@ -500,7 +514,6 @@ class ISDTC4CellVoltageSensor(ISDTC4AirSensorBase):
     _attr_device_class = SensorDeviceClass.VOLTAGE
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_suggested_display_precision = 3
-    _attr_entity_registry_enabled_default = False
 
     def __init__(self, coordinator, translation_key, channel, cell_index, slot=None):
         super().__init__(
@@ -511,6 +524,9 @@ class ISDTC4CellVoltageSensor(ISDTC4AirSensorBase):
             slot=slot,
         )
         self._cell_index = cell_index
+        self._attr_entity_registry_enabled_default = (
+            cell_voltages_enabled_by_default(coordinator.model)
+        )
 
     @property
     def native_value(self):
@@ -631,6 +647,32 @@ class ISDTMASS2SensorBase(CoordinatorEntity, SensorEntity):
         if self.coordinator.data and self._channel in self.coordinator.data:
             return self.coordinator.data[self._channel].get(self._data_key)
         return None
+
+
+class ISDTMASS2ScheduleStateSensor(ISDTMASS2SensorBase):
+    """Scheduled output state of a USB-C port, as reported by the device.
+
+    none = no schedule (port always on), on = inside the window,
+    waiting = outside the window (port held off), forced = forced on.
+    """
+
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["none", "on", "waiting", "forced"]
+    _attr_icon = "mdi:timer-outline"
+    _STATES = {
+        MASS2_SCHEDULE_STATE_OFF: "none",
+        MASS2_SCHEDULE_STATE_ON: "on",
+        MASS2_SCHEDULE_STATE_WAITING: "waiting",
+        MASS2_SCHEDULE_STATE_FORCED: "forced",
+    }
+
+    def __init__(self, coordinator, channel, port_num):
+        super().__init__(coordinator, "schedule_state", "schedule_state", channel, port_num)
+
+    @property
+    def native_value(self):
+        raw = super().native_value
+        return None if raw is None else self._STATES.get(raw)
 
 
 class ISDTMASS2VoltageSensor(ISDTMASS2SensorBase):

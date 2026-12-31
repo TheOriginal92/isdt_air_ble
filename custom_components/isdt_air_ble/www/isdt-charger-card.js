@@ -10,11 +10,92 @@ function $parcel$interopDefault(a) {
  * discovers all entities via translation_key and sub-device mapping.
  * Supports both chargers (C4 Air etc.) and adapters (MASS2 etc.).
  */ var $76eee68ef692a3c3$exports = {};
-$76eee68ef692a3c3$exports = JSON.parse('{"status_empty":"Empty","status_idle":"Idle","status_charging":"Charging","status_done":"Done","status_error":"Error","header_input":"Input","header_current":"Current","header_power":"Power","header_total_charge":"\u03A3 Charge","info_volt":"Volt","info_amp":"Amp","info_time":"Time","info_type":"Type","tooltip_connected":"Connected","tooltip_disconnected":"Disconnected","config_title":"Title (optional \u2013 defaults to device name)","config_show_model":"Show model as subtitle","config_show_header":"Show header with input stats","error_no_device":"Please select a device","section_usbc":"USB-C","section_usba":"USB-A","gauge_of":"of","active_ports":"Active Ports","load":"Load","volume":"Volume","vol_low":"Low","vol_medium":"Med","vol_high":"High","sound_mute":"Muted","sound_low":"Low volume","sound_medium":"Medium volume","sound_high":"High volume","balance_channel":"CH","balance_no_pack":"no pack","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone ISDT Charger Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration."}');
+$76eee68ef692a3c3$exports = JSON.parse('{"status_empty":"Empty","status_idle":"Idle","status_charging":"Charging","status_done":"Done","status_error":"Error","header_input":"Input","header_current":"Current","header_power":"Power","header_total_charge":"\u03A3 Charge","info_volt":"Volt","info_amp":"Amp","info_time":"Time","info_type":"Type","tooltip_connected":"Connected","tooltip_disconnected":"Disconnected","config_title":"Title (optional \u2013 defaults to device name)","config_show_model":"Show model as subtitle","config_show_header":"Show header with input stats","error_no_device":"Please select a device","section_usbc":"USB-C","section_usba":"USB-A","gauge_of":"of","active_ports":"Active Ports","load":"Load","volume":"Volume","vol_low":"Low","vol_medium":"Med","vol_high":"High","sound_mute":"Muted","sound_low":"Low volume","sound_medium":"Medium volume","sound_high":"High volume","balance_channel":"CH","balance_no_pack":"no pack","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone ISDT Charger Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration.","battair_config_title":"Title (optional, default is BattAir)","battair_config_sort":"Sort by","battair_sort_name":"Name","battair_sort_charge":"Charge level (lowest first)","battair_sort_last_seen":"Last seen","battair_config_hide_unavailable":"Hide packs that are out of range","battair_config_show_cycles":"Show charge cycles","battair_empty":"No BattAir packs found. Packs in Bluetooth range are discovered automatically.","battair_all_hidden":"All packs are out of range.","battair_never_seen":"never","battair_error_log":"Error log","battair_low_cell":"Low cell voltage","battair_storage":"Storage discharge","battair_transport":"Transport mode","battair_temperature_alert":"Temperature","battair_last_seen":"Last seen","battair_cycle":"cycle","battair_cycles":"cycles","battair_stat_packs":"Packs","battair_stat_avg":"\xd8 Charge","battair_stat_warnings":"Warnings","battair_stat_away":"Offline","config_show_schedules":"Show schedules (MASS2)","sched_output":"Scheduled output","sched_toggle":"Schedule","sched_window":"Window","sched_on_at":"On","sched_off_at":"Off","sched_days":"Days","sched_close":"Close","sched_chip_on":"on until {time}","sched_chip_waiting":"off, on from {time}","sched_chip_forced":"forced on","sched_chip_none":"no schedule, always on","sched_note_waiting":"on from {time}","sched_note_forced":"forced on","sched_state_on":"Schedule active","sched_state_waiting":"Off by schedule","sched_state_forced":"Forced on","sched_force_on":"Turn on now","sched_force_hint":"Stays on until tomorrow or until you switch back.","sched_force_off":"Back to schedule","sched_back_hint":"The port follows its schedule again.","quiet_hours":"Quiet hours","quiet_toggle":"Active","quiet_time":"Time","quiet_from":"from","quiet_to":"to","quiet_now":"silent now","quiet_hint":"A window past midnight works, e.g. 22:00 to 06:30. The MASS2 does not beep during it.","day_monday":"Monday","day_tuesday":"Tuesday","day_wednesday":"Wednesday","day_thursday":"Thursday","day_friday":"Friday","day_saturday":"Saturday","day_sunday":"Sunday","day_short_monday":"Mo","day_short_tuesday":"Tu","day_short_wednesday":"We","day_short_thursday":"Th","day_short_friday":"Fr","day_short_saturday":"Sa","day_short_sunday":"Su"}');
 
 
 var $238d401f28c1db46$exports = {};
-$238d401f28c1db46$exports = JSON.parse('{"status_empty":"Leer","status_idle":"Bereit","status_charging":"L\xe4dt","status_done":"Fertig","status_error":"Fehler","header_input":"Input","header_current":"Strom","header_power":"Leistung","header_total_charge":"\u03A3 Ladung","info_volt":"Volt","info_amp":"Amp","info_time":"Zeit","info_type":"Typ","tooltip_connected":"Verbunden","tooltip_disconnected":"Getrennt","config_title":"Titel (optional \u2013 Standard ist Ger\xe4tename)","config_show_model":"Modell als Untertitel anzeigen","config_show_header":"Header mit Eingangswerten anzeigen","error_no_device":"Bitte ein Ger\xe4t ausw\xe4hlen","section_usbc":"USB-C","section_usba":"USB-A","gauge_of":"von","active_ports":"Aktive Ports","load":"Auslastung","volume":"Lautst\xe4rke","vol_low":"Leise","vol_medium":"Mittel","vol_high":"Laut","sound_mute":"Stumm","sound_low":"Leise","sound_medium":"Mittel","sound_high":"Laut","balance_channel":"Kanal","balance_no_pack":"kein Akku","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate ISDT Charger Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen."}');
+$238d401f28c1db46$exports = JSON.parse('{"status_empty":"Leer","status_idle":"Bereit","status_charging":"L\xe4dt","status_done":"Fertig","status_error":"Fehler","header_input":"Input","header_current":"Strom","header_power":"Leistung","header_total_charge":"\u03A3 Ladung","info_volt":"Volt","info_amp":"Amp","info_time":"Zeit","info_type":"Typ","tooltip_connected":"Verbunden","tooltip_disconnected":"Getrennt","config_title":"Titel (optional \u2013 Standard ist Ger\xe4tename)","config_show_model":"Modell als Untertitel anzeigen","config_show_header":"Header mit Eingangswerten anzeigen","error_no_device":"Bitte ein Ger\xe4t ausw\xe4hlen","section_usbc":"USB-C","section_usba":"USB-A","gauge_of":"von","active_ports":"Aktive Ports","load":"Auslastung","volume":"Lautst\xe4rke","vol_low":"Leise","vol_medium":"Mittel","vol_high":"Laut","sound_mute":"Stumm","sound_low":"Leise","sound_medium":"Mittel","sound_high":"Laut","balance_channel":"Kanal","balance_no_pack":"kein Akku","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate ISDT Charger Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen.","battair_config_title":"Titel (optional, Standard ist BattAir)","battair_config_sort":"Sortierung","battair_sort_name":"Name","battair_sort_charge":"Ladestand (niedrigster zuerst)","battair_sort_last_seen":"Zuletzt gesehen","battair_config_hide_unavailable":"Packs au\xdfer Reichweite ausblenden","battair_config_show_cycles":"Ladezyklen anzeigen","battair_empty":"Keine BattAir-Packs gefunden. Packs in Bluetooth-Reichweite werden automatisch erkannt.","battair_all_hidden":"Alle Packs sind au\xdfer Reichweite.","battair_never_seen":"nie","battair_error_log":"Fehlerprotokoll","battair_low_cell":"Zellspannung niedrig","battair_storage":"Lagerentladung","battair_transport":"Transportmodus","battair_temperature_alert":"Temperatur","battair_last_seen":"Zuletzt gesehen","battair_cycle":"Zyklus","battair_cycles":"Zyklen","battair_stat_packs":"Packs","battair_stat_avg":"\xd8 Ladung","battair_stat_warnings":"Warnungen","battair_stat_away":"Offline","config_show_schedules":"Zeitpl\xe4ne anzeigen (MASS2)","sched_output":"Geplante Ausgabe","sched_toggle":"Zeitplan","sched_window":"Zeitfenster","sched_on_at":"An","sched_off_at":"Aus","sched_days":"Tage","sched_close":"Schlie\xdfen","sched_chip_on":"an bis {time}","sched_chip_waiting":"aus, an ab {time}","sched_chip_forced":"manuell an","sched_chip_none":"kein Zeitplan, immer an","sched_note_waiting":"an ab {time}","sched_note_forced":"manuell an","sched_state_on":"Zeitplan aktiv","sched_state_waiting":"Durch Zeitplan aus","sched_state_forced":"Manuell an","sched_force_on":"Jetzt einschalten","sched_force_hint":"Bleibt an bis morgen oder bis du zur\xfcckschaltest.","sched_force_off":"Zur\xfcck zum Zeitplan","sched_back_hint":"Der Port folgt wieder seinem Zeitplan.","quiet_hours":"Ruhezeit","quiet_toggle":"Aktiv","quiet_time":"Zeit","quiet_from":"von","quiet_to":"bis","quiet_now":"gerade stumm","quiet_hint":"\xdcber Mitternacht geht, z. B. 22:00 bis 06:30. In dieser Zeit piept der MASS2 nicht.","day_monday":"Montag","day_tuesday":"Dienstag","day_wednesday":"Mittwoch","day_thursday":"Donnerstag","day_friday":"Freitag","day_saturday":"Samstag","day_sunday":"Sonntag","day_short_monday":"Mo","day_short_tuesday":"Di","day_short_wednesday":"Mi","day_short_thursday":"Do","day_short_friday":"Fr","day_short_saturday":"Sa","day_short_sunday":"So"}');
+
+
+// Helpers shared by the charger and the BattAir card. No JSON imports here,
+// so the module also loads in plain node.
+/** Escape a string for use in innerHTML text and attribute values. */ const $b724747388f32094$export$a1a11b095f88289a = (s)=>String(s ?? "").replace(/[&<>"']/g, (c)=>({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[c]);
+function $b724747388f32094$export$ae08705376f8038d(hass) {
+    return hass?.locale?.language || hass?.language || "en";
+}
+// Same mapping as the Home Assistant frontend (numberFormatToLocale).
+function $b724747388f32094$var$numberLocale(hass) {
+    switch(hass?.locale?.number_format){
+        case "comma_decimal":
+            return [
+                "en-US",
+                "en"
+            ];
+        case "decimal_comma":
+            return [
+                "de",
+                "es",
+                "it"
+            ];
+        case "space_comma":
+            return [
+                "fr",
+                "sv",
+                "cs"
+            ];
+        case "quote_decimal":
+            return [
+                "de-CH"
+            ];
+        case "system":
+            return undefined;
+        default:
+            return $b724747388f32094$export$ae08705376f8038d(hass);
+    }
+}
+const $b724747388f32094$var$formatters = new Map();
+function $b724747388f32094$export$f5dd818bff069720(hass, value, digits = 0) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return String(value ?? "");
+    const none = hass?.locale?.number_format === "none";
+    const locale = none ? "en-US" : $b724747388f32094$var$numberLocale(hass);
+    const key = JSON.stringify([
+        locale,
+        digits,
+        none
+    ]);
+    let f = $b724747388f32094$var$formatters.get(key);
+    if (!f) {
+        try {
+            f = new Intl.NumberFormat(locale, {
+                minimumFractionDigits: digits,
+                maximumFractionDigits: digits,
+                ...none ? {
+                    useGrouping: false
+                } : {}
+            });
+        } catch (e) {
+            f = {
+                format: (x)=>x.toFixed(digits)
+            };
+        }
+        $b724747388f32094$var$formatters.set(key, f);
+    }
+    return f.format(n);
+}
+function $b724747388f32094$export$9fb280befa7ef4fc() {
+    const hass = document.querySelector("home-assistant")?.hass;
+    if (hass) return hass;
+    return {
+        language: document.documentElement.lang || "en"
+    };
+}
 
 
 const $d8078e452c66bdbe$var$LOCALES = {
@@ -22,14 +103,95 @@ const $d8078e452c66bdbe$var$LOCALES = {
     de: (/*@__PURE__*/$parcel$interopDefault($238d401f28c1db46$exports))
 };
 function $d8078e452c66bdbe$export$625550452a3fa3ec(hass, key) {
-    const lang = hass?.language || 'en';
-    const locale = $d8078e452c66bdbe$var$LOCALES[lang] || $d8078e452c66bdbe$var$LOCALES.en;
+    const lang = (0, $b724747388f32094$export$ae08705376f8038d)(hass);
+    // "de-CH" and similar regional variants fall back to the base language.
+    const locale = $d8078e452c66bdbe$var$LOCALES[lang] || $d8078e452c66bdbe$var$LOCALES[lang.split('-')[0]] || $d8078e452c66bdbe$var$LOCALES.en;
     return locale[key] || $d8078e452c66bdbe$var$LOCALES.en[key] || key;
 }
 
 
+
+/**
+ * MASS2 schedules in the card: quiet hours (header sound popover) and the
+ * scheduled output of the USB-C ports (popup under a port tile).
+ *
+ * Entities come from the isdt_air_ble integration:
+ *   switch  scheduled_output / quiet_hours      on/off
+ *   time    scheduled_output_on/_off,
+ *           quiet_hours_start/_end              window
+ *   select  scheduled_output_days /
+ *           quiet_hours_days                    attribute `days`
+ *   switch  force_on                            keep a port on now
+ *   sensor  schedule_state                      none | on | waiting | forced
+ * Days are written with the `isdt_air_ble.set_schedule` action, so any
+ * combination works.
+ */ 
+const $6770c3493bdef5a7$export$ecc24ef5795d74f8 = [
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+    'sunday'
+];
+function $6770c3493bdef5a7$export$e3a0becd172ec013(state) {
+    return /^\d{2}:\d{2}/.test(state || '') ? state.slice(0, 5) : '';
+}
+function $6770c3493bdef5a7$var$minutes(t) {
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+}
+function $6770c3493bdef5a7$export$cc285f638b0bf87c(start, end, days, now = new Date()) {
+    if (!start || !end) return false;
+    const a = $6770c3493bdef5a7$var$minutes(start), b = $6770c3493bdef5a7$var$minutes(end);
+    const m = now.getHours() * 60 + now.getMinutes();
+    const today = $6770c3493bdef5a7$export$ecc24ef5795d74f8[(now.getDay() + 6) % 7];
+    const yesterday = $6770c3493bdef5a7$export$ecc24ef5795d74f8[(now.getDay() + 5) % 7];
+    if (a < b) return days.includes(today) && m >= a && m < b;
+    return days.includes(today) && m >= a || days.includes(yesterday) && m < b;
+}
+function $6770c3493bdef5a7$export$c042bcc40faacfc(tr, s) {
+    const off = s.on ? '' : ' sched-disabled';
+    const chips = $6770c3493bdef5a7$export$ecc24ef5795d74f8.map((d)=>{
+        const sel = s.days.includes(d);
+        return `<button class="day-chip ${sel ? 'sel' : ''}" data-sched="${s.key}"
+      data-act="day" data-day="${d}" aria-pressed="${sel}"
+      title="${(0, $b724747388f32094$export$a1a11b095f88289a)(tr('day_' + d))}">${(0, $b724747388f32094$export$a1a11b095f88289a)(tr('day_short_' + d))}</button>`;
+    }).join('');
+    return `
+    <div class="sched-row">
+      <span class="sched-lab">${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.toggle)}</span>
+      <label class="sched-toggle">
+        <input type="checkbox" data-sched="${s.key}" data-act="toggle"
+          ${s.on ? 'checked' : ''} aria-label="${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.toggle)}">
+        <span></span>
+      </label>
+    </div>
+    <div class="sched-row${off}">
+      <span class="sched-lab">${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.times)}</span>
+      <span class="sched-pairs">
+      <span class="sched-pair">
+        <span class="sched-tl">${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.a)}</span>
+        <input class="sched-time" type="time" data-sched="${s.key}" data-act="start"
+          value="${(0, $b724747388f32094$export$a1a11b095f88289a)(s.start)}" aria-label="${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.a)}">
+      </span>
+      <span class="sched-pair">
+        <span class="sched-tl">${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.b)}</span>
+        <input class="sched-time" type="time" data-sched="${s.key}" data-act="end"
+          value="${(0, $b724747388f32094$export$a1a11b095f88289a)(s.end)}" aria-label="${(0, $b724747388f32094$export$a1a11b095f88289a)(s.labels.b)}">
+      </span>
+      </span>
+    </div>
+    <div class="sched-row${off}">
+      <span class="sched-lab">${(0, $b724747388f32094$export$a1a11b095f88289a)(tr('sched_days'))}</span>
+      <div class="day-chips">${chips}</div>
+    </div>`;
+}
+
+
 // Written by the release sync script (isdt_air_ble scripts/sync_card.sh).
-const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.14.0";
+const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.17.0";
 const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 
 
@@ -65,7 +227,16 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         this._lastSlotKey = null;
     }
     static getConfigForm() {
+        // The editor gets no hass here: read the user's language from the
+        // Home Assistant root element so the labels follow it.
+        const labels = {
+            title: "config_title",
+            show_model: "config_show_model",
+            show_header: "config_show_header",
+            show_schedules: "config_show_schedules"
+        };
         return {
+            computeLabel: (schema)=>labels[schema.name] ? (0, $d8078e452c66bdbe$export$625550452a3fa3ec)((0, $b724747388f32094$export$9fb280befa7ef4fc)(), labels[schema.name]) : undefined,
             schema: [
                 {
                     name: "device_id",
@@ -87,14 +258,12 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                 },
                 {
                     name: "title",
-                    label: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(null, "config_title"),
                     selector: {
                         text: {}
                     }
                 },
                 {
                     name: "show_model",
-                    label: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(null, "config_show_model"),
                     selector: {
                         boolean: {}
                     },
@@ -102,10 +271,16 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                 },
                 {
                     name: "show_header",
-                    label: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(null, "config_show_header"),
                     selector: {
                         boolean: {}
                     }
+                },
+                {
+                    name: "show_schedules",
+                    selector: {
+                        boolean: {}
+                    },
+                    default: true
                 }
             ]
         };
@@ -334,6 +509,18 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                 case "volume":
                     main.volume = entityId;
                     break;
+                case "quiet_hours":
+                    main.quiet_hours = entityId;
+                    break;
+                case "quiet_hours_start":
+                    main.quiet_hours_start = entityId;
+                    break;
+                case "quiet_hours_end":
+                    main.quiet_hours_end = entityId;
+                    break;
+                case "quiet_hours_days":
+                    main.quiet_hours_days = entityId;
+                    break;
                 case "port_status":
                     {
                         let n = null;
@@ -373,6 +560,24 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                     case "port_active":
                         ports[n].active = entityId;
                         break;
+                    case "schedule_state":
+                        ports[n].schedule = entityId;
+                        break;
+                    case "scheduled_output":
+                        ports[n].sched_on = entityId;
+                        break;
+                    case "scheduled_output_on":
+                        ports[n].sched_start = entityId;
+                        break;
+                    case "scheduled_output_off":
+                        ports[n].sched_end = entityId;
+                        break;
+                    case "scheduled_output_days":
+                        ports[n].sched_days = entityId;
+                        break;
+                    case "force_on":
+                        ports[n].force_on = entityId;
+                        break;
                 }
             }
         }
@@ -383,6 +588,9 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
     }
     _t(key) {
         return (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(this._hass, key);
+    }
+    _fmt(value, digits) {
+        return (0, $b724747388f32094$export$f5dd818bff069720)(this._hass, value, digits);
     }
     /* ── Entity state helpers ───────────────────────────── */ _st(eid, fb) {
         if (!eid || !this._hass?.states[eid]) return fb ?? "unavailable";
@@ -395,9 +603,9 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
     }
     /* Session text "555 mAh / 0.81 Wh". Chargers without an energy counter
      (NP2 Air, LP2 Air) have no energy_done entity: show mAh only. */ _sessionText(e) {
-        const mah = `${this._num(e?.capacity_done, 0).toFixed(0)} mAh`;
+        const mah = `${this._fmt(this._num(e?.capacity_done, 0), 0)} mAh`;
         if (!e?.energy_done) return mah;
-        return `${mah} / ${this._num(e.energy_done, 0).toFixed(2)} Wh`;
+        return `${mah} / ${this._fmt(this._num(e.energy_done, 0), 2)} Wh`;
     }
     /* ── Render ─────────────────────────────────────────── */ _render() {
         if (!this._hass || !this._config) return;
@@ -464,6 +672,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             card.innerHTML = this._html();
             root.appendChild(card);
             this._bind(card);
+            if (this._entities.type === "adapter") this._schedUpdate();
         } else this._updateDynamic();
     }
     _html() {
@@ -571,19 +780,19 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         let cellChipsHTML = "";
         for (const c of populatedCells){
             const driftClass = drift.has(c.index) ? " drift" : "";
-            const irHTML = c.ir != null ? `<div class="cell-ir">${c.ir.toFixed(1)}<small> m\u{3A9}</small></div>` : "";
+            const irHTML = c.ir != null ? `<div class="cell-ir">${this._fmt(c.ir, 1)}<small> m\u{3A9}</small></div>` : "";
             cellChipsHTML += `
         <div class="cell-cell${driftClass}" data-entity="${c.entityId}">
-          <div class="cell-v">${c.voltage.toFixed(2)}<small>V</small></div>
+          <div class="cell-v">${this._fmt(c.voltage, 2)}<small>V</small></div>
           ${irHTML}
           <span class="cell-no">${c.index + 1}</span>
         </div>`;
         }
         // Pack-info column
-        const statusLabel = this._t("status_" + status);
+        const statusLabel = (0, $b724747388f32094$export$a1a11b095f88289a)(this._t("status_" + status));
         const btypeText = btype && btype !== "unavailable" && btype !== "\u2013" ? btype : "";
         const sCount = populatedCells.length;
-        const btypePill = btypeText && sCount > 0 ? `<span class="btype-label">${btypeText} \xb7 ${sCount}S</span>` : btypeText ? `<span class="btype-label">${btypeText}</span>` : "";
+        const btypePill = btypeText && sCount > 0 ? `<span class="btype-label">${(0, $b724747388f32094$export$a1a11b095f88289a)(btypeText)} \xb7 ${sCount}S</span>` : btypeText ? `<span class="btype-label">${(0, $b724747388f32094$export$a1a11b095f88289a)(btypeText)}</span>` : "";
         const accent = color ? color.fill : null;
         const fillStyle = `width:${fillW}%${color ? `;background:linear-gradient(90deg,${color.deep},${color.fill})` : ""}`;
         const bodyStyle = color ? `border-color:${color.glow};box-shadow:0 0 16px ${color.shadow}` : "";
@@ -597,7 +806,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         </div>`;
         else info = `
         <div class="pack-info">
-          <span class="status-badge ${status}" data-entity="${e?.status || ""}" ${badgeStyle}>${statusLabel}</span>
+          <span class="status-badge ${(0, $b724747388f32094$export$a1a11b095f88289a)(status)}" data-entity="${e?.status || ""}" ${badgeStyle}>${statusLabel}</span>
           <div class="pack-pct" data-entity="${e?.capacity || ""}">
             <span class="pct-num">${Math.round(pct)}</span><span class="pct-sym">%</span>
             ${isCharging ? `<ha-icon icon="mdi:lightning-bolt" class="pack-bolt" style="color:${accent || 'var(--isdt-charging)'}"></ha-icon>` : ""}
@@ -605,7 +814,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
           ${btypePill}
         </div>`;
         return `
-      <div class="pack-slot ${status}" data-slot="${slot}">
+      <div class="pack-slot ${(0, $b724747388f32094$export$a1a11b095f88289a)(status)}" data-slot="${slot}">
         <div class="pack-shell">
           <div class="pack-body" ${bodyStyle ? `style="${bodyStyle}"` : ""}>
             <div class="pack-fill" style="${fillStyle}"></div>
@@ -620,12 +829,12 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         </div>
         <div class="pack-stats ${isEmpty ? "hidden" : ""}">
           <div class="slot-vi">
-            <span data-entity="${e?.output_voltage || ""}"><ha-icon icon="mdi:flash"></ha-icon>${vol.toFixed(2)} V</span>
-            <span data-entity="${e?.charging_current || ""}"><ha-icon icon="mdi:current-dc"></ha-icon>${cur.toFixed(3)} A</span>
+            <span data-entity="${e?.output_voltage || ""}"><ha-icon icon="mdi:flash"></ha-icon>${this._fmt(vol, 2)} V</span>
+            <span data-entity="${e?.charging_current || ""}"><ha-icon icon="mdi:current-dc"></ha-icon>${this._fmt(cur, 3)} A</span>
           </div>
           ${status === "charging" || status === "done" ? `
             <div class="slot-session">
-              <span class="time-val" data-entity="${e?.charge_time || ""}" ${isCharging ? `data-since="${since || ""}"` : ""}><ha-icon icon="mdi:timer-outline"></ha-icon>${timeStr}</span>
+              <span class="time-val" data-entity="${e?.charge_time || ""}" ${isCharging ? `data-since="${(0, $b724747388f32094$export$a1a11b095f88289a)(since)}"` : ""}><ha-icon icon="mdi:timer-outline"></ha-icon>${timeStr}</span>
               <span class="session-energy">${this._sessionText(e)}</span>
             </div>` : ""}
         </div>
@@ -685,11 +894,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         const iV = this._num(main.input_voltage);
         const iA = this._num(main.input_current);
         const tA = this._num(main.total_charging_current);
-        const iW = (iV * iA).toFixed(1);
-        this._setField(root, "input-v", `${iV.toFixed(1)}<small>V</small>`);
-        this._setField(root, "input-a", `${iA.toFixed(2)}<small>A</small>`);
+        const iW = this._fmt(iV * iA, 1);
+        this._setField(root, "input-v", `${this._fmt(iV, 1)}<small>V</small>`);
+        this._setField(root, "input-a", `${this._fmt(iA, 2)}<small>A</small>`);
         this._setField(root, "input-w", `${iW}<small>W</small>`);
-        this._setField(root, "total-a", `${tA.toFixed(2)}<small>A</small>`);
+        this._setField(root, "total-a", `${this._fmt(tA, 2)}<small>A</small>`);
         const connected = this._st(main.connected, "off") === "on";
         const connIcon = root.querySelector(".conn-icon");
         if (connIcon) {
@@ -748,10 +957,10 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                 if (isNaN(v)) return;
                 voltages.push(v);
                 const vEl = el.querySelector(".cell-v");
-                if (vEl) vEl.innerHTML = `${v.toFixed(2)}<small>V</small>`;
+                if (vEl) vEl.innerHTML = `${this._fmt(v, 2)}<small>V</small>`;
                 const irAttr = st?.attributes?.ir_mohm;
                 const irEl = el.querySelector(".cell-ir");
-                if (irEl && typeof irAttr === "number") irEl.innerHTML = `${irAttr.toFixed(1)}<small> m\u{3A9}</small>`;
+                if (irEl && typeof irAttr === "number") irEl.innerHTML = `${this._fmt(irAttr, 1)}<small> m\u{3A9}</small>`;
             });
             // Refresh drift highlighting against the new median.
             if (voltages.length > 1) {
@@ -769,11 +978,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             if (vi.length >= 2) for (const [i, text] of [
                 [
                     0,
-                    `${vol.toFixed(2)} V`
+                    `${this._fmt(vol, 2)} V`
                 ],
                 [
                     1,
-                    `${cur.toFixed(3)} A`
+                    `${this._fmt(cur, 3)} A`
                 ]
             ]){
                 const icon = vi[i].querySelector("ha-icon");
@@ -793,11 +1002,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         const iV = this._num(main.input_voltage);
         const iA = this._num(main.input_current);
         const tA = this._num(main.total_charging_current);
-        const iW = (iV * iA).toFixed(1);
-        this._setField(root, "input-v", `${iV.toFixed(1)}<small>V</small>`);
-        this._setField(root, "input-a", `${iA.toFixed(2)}<small>A</small>`);
+        const iW = this._fmt(iV * iA, 1);
+        this._setField(root, "input-v", `${this._fmt(iV, 1)}<small>V</small>`);
+        this._setField(root, "input-a", `${this._fmt(iA, 2)}<small>A</small>`);
         this._setField(root, "input-w", `${iW}<small>W</small>`);
-        this._setField(root, "total-a", `${tA.toFixed(2)}<small>A</small>`);
+        this._setField(root, "total-a", `${this._fmt(tA, 2)}<small>A</small>`);
         // Update connection icon
         const connected = this._st(main.connected, "off") === "on";
         const connIcon = root.querySelector(".conn-icon");
@@ -860,11 +1069,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             if (vi.length >= 2) for (const [i, text] of [
                 [
                     0,
-                    `${vol.toFixed(2)} V`
+                    `${this._fmt(vol, 2)} V`
                 ],
                 [
                     1,
-                    `${cur.toFixed(3)} A`
+                    `${this._fmt(cur, 3)} A`
                 ]
             ]){
                 const icon = vi[i].querySelector("ha-icon");
@@ -911,7 +1120,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         const p = this._num(port?.power, 0);
         return p > 0.05 ? "active" : "off";
     }
-    _protoBadge(port) {
+    _protoBadge(port, state) {
         const proto = this._st(port?.protocol, "none");
         if (proto === "pd") return {
             label: "PD",
@@ -921,9 +1130,15 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             label: "FAST",
             cls: "fast"
         };
-        return {
+        // No fast-charge protocol: "OFF" only fits a port that is off. A
+        // port delivering plain 5 V gets no badge, like the USB-A ports.
+        if (state === "off") return {
             label: "OFF",
             cls: "off"
+        };
+        return {
+            label: "",
+            cls: "none"
         };
     }
     _adapterHTML() {
@@ -942,6 +1157,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         h += '<div class="port-grid usb-a">';
         for(let n = 7; n <= 8; n++)h += this._portHTML(n);
         h += "</div>";
+        h += '<div class="sched-pop" role="dialog" hidden></div>';
         h += "</div>";
         return h;
     }
@@ -987,8 +1203,8 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
       <div class="header adapter-header">
         <div class="header-top">
           <div class="header-title">
-            ${customTitle ? `<span class="title-text">${customTitle}</span>` : `<span class="isdt-logo">ISDT</span>`}
-            ${showModel && model ? `<span class="model-name">${model}</span>` : ""}
+            ${customTitle ? `<span class="title-text">${(0, $b724747388f32094$export$a1a11b095f88289a)(customTitle)}</span>` : `<span class="isdt-logo">ISDT</span>`}
+            ${showModel && model ? `<span class="model-name">${(0, $b724747388f32094$export$a1a11b095f88289a)(model)}</span>` : ""}
           </div>
           <div class="header-icons">
             <svg class="conn-icon ${connected ? "" : "disconnected"}" viewBox="0 0 24 24" fill="currentColor" stroke="none"
@@ -1000,10 +1216,13 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
               <button class="sound-btn ${soundState !== "mute" ? "on" : ""}"
                       data-beep="${main.beep || ""}"
                       data-volume="${main.volume || ""}"
-                      title="${this._t("sound_" + soundState)}">
+                      title="${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sound_" + soundState))}">
                 <ha-icon class="sound-btn-icon" icon="${soundIcon}"></ha-icon>
               </button>
-              <div class="sound-popover">${popoverOpts}</div>
+              <div class="sound-popover">
+                <div class="sound-opts">${popoverOpts}</div>
+                <div class="quiet-host"></div>
+              </div>
             </div>
             <svg class="more-info-btn" viewBox="0 0 24 24" fill="currentColor" stroke="none">
               <circle cx="12" cy="5" r="1.5"/>
@@ -1019,7 +1238,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
               <circle class="fg-ring" cx="42" cy="42" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${dashOffset}"/>
             </svg>
             <div class="gauge-center">
-              <span class="gauge-watts" data-field="total-w">${totalW.toFixed(0)}<small>W</small></span>
+              <span class="gauge-watts" data-field="total-w">${this._fmt(totalW, 0)}<small>W</small></span>
               ${totalMax ? `<span class="gauge-unit">${this._t("gauge_of")} ${totalMax}W</span>` : ""}
             </div>
           </div>
@@ -1030,7 +1249,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             </div>
             <div class="power-row">
               <span class="lbl">${this._t("load")}</span>
-              <span class="val" data-field="load-pct">${totalMax ? `${pct.toFixed(0)} %` : "\u2013"}</span>
+              <span class="val" data-field="load-pct">${totalMax ? `${this._fmt(pct, 0)} %` : "\u2013"}</span>
             </div>
             <div class="power-bar"><div class="power-bar-fill" data-field="load-bar" style="width:${pct}%"></div></div>
           </div>
@@ -1060,25 +1279,328 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         // there's nothing meaningful to show).
         let badgeHTML = "";
         if (kind === "C") {
-            const badge = this._protoBadge(port);
+            let badge = this._protoBadge(port, state);
+            const sst = this._schedState(port);
+            if ((sst === "waiting" || sst === "forced") && badge.cls === "off") badge = {
+                label: "",
+                cls: "none"
+            };
             badgeHTML = `<span class="proto-badge proto-${badge.cls}" data-entity="${port?.protocol || ""}">${badge.label}</span>`;
         }
+        const sched = kind === "C" && this._schedSupported(port);
         return `
-      <div class="port ${state}" data-port="${n}">
+      <div class="port ${state}" data-port="${n}" ${sched ? `data-sched-port="${n}" role="button" tabindex="0" aria-haspopup="dialog"` : ""}>
         <div class="port-head">
           <div class="port-num">
             <ha-icon class="port-icon" icon="${iconName}"></ha-icon>
-            <span>${port?.label || ""}</span>
+            <span>${(0, $b724747388f32094$export$a1a11b095f88289a)(port?.label)}</span>
+            ${sched ? '<span class="sched-icon"></span>' : ""}
           </div>
           ${badgeHTML}
         </div>
-        <div class="port-watts" data-entity="${port?.power || ""}">${w.toFixed(1)}<small>W</small></div>
+        <div class="port-watts" data-entity="${port?.power || ""}">${this._fmt(w, 1)}<small>W</small></div>
         <div class="port-vi">
-          <span data-entity="${port?.voltage || ""}">${v.toFixed(2)} V</span>
-          <span data-entity="${port?.current || ""}">${a.toFixed(2)} A</span>
+          <span data-entity="${port?.voltage || ""}">${this._fmt(v, 2)} V</span>
+          <span data-entity="${port?.current || ""}">${this._fmt(a, 2)} A</span>
         </div>
+        ${sched ? '<div class="port-note"></div>' : ""}
         <div class="port-bar"><div class="port-bar-fill" style="width:${barPct}%"></div></div>
       </div>`;
+    }
+    /* ── MASS2 schedules (quiet hours + per-port scheduled output) ── */ _schedShown() {
+        return this._config?.show_schedules !== false;
+    }
+    _schedSupported(port) {
+        return this._schedShown() && !!port?.sched_on;
+    }
+    /** none | on | waiting | forced, from the device-reported sensor. */ _schedState(port) {
+        if (!this._schedSupported(port)) return "none";
+        const s = this._st(port.schedule, "none");
+        return [
+            "on",
+            "waiting",
+            "forced"
+        ].includes(s) ? s : "none";
+    }
+    _schedOf(key) {
+        const { main: main, ports: ports } = this._entities;
+        const e = key === "q" ? {
+            sw: main.quiet_hours,
+            start: main.quiet_hours_start,
+            end: main.quiet_hours_end,
+            days: main.quiet_hours_days
+        } : (()=>{
+            const p = ports[Number(key.slice(1))] || {};
+            return {
+                sw: p.sched_on,
+                start: p.sched_start,
+                end: p.sched_end,
+                days: p.sched_days,
+                force: p.force_on
+            };
+        })();
+        const daysAttr = this._hass.states[e.days]?.attributes?.days;
+        return {
+            ...e,
+            key: key,
+            on: this._st(e.sw, "off") === "on",
+            startV: (0, $6770c3493bdef5a7$export$e3a0becd172ec013)(this._st(e.start, "")),
+            endV: (0, $6770c3493bdef5a7$export$e3a0becd172ec013)(this._st(e.end, "")),
+            daysV: Array.isArray(daysAttr) ? daysAttr : []
+        };
+    }
+    _schedIcon(state) {
+        const icon = {
+            on: "mdi:clock-outline",
+            waiting: "mdi:timer-off-outline",
+            forced: "mdi:hand-back-right-outline"
+        }[state];
+        return icon ? `<ha-icon icon="${icon}"></ha-icon>` : "";
+    }
+    _schedChip(state, sc) {
+        const text = {
+            on: this._t("sched_chip_on").replace("{time}", sc.endV),
+            waiting: this._t("sched_chip_waiting").replace("{time}", sc.startV),
+            forced: this._t("sched_chip_forced"),
+            none: this._t("sched_chip_none")
+        }[state];
+        return `<span class="sched-chip ${state}">${this._schedIcon(state)}${(0, $b724747388f32094$export$a1a11b095f88289a)(text)}</span>`;
+    }
+    /** Port tiles, the open port popup and the quiet hours section. */ _schedUpdate() {
+        const root = this.shadowRoot;
+        if (!root || this._entities?.type !== "adapter") return;
+        const { ports: ports } = this._entities;
+        for(let n = 1; n <= 6; n++){
+            const portEl = root.querySelector(`[data-sched-port="${n}"]`);
+            if (!portEl) continue;
+            const port = ports[n];
+            const st = this._schedState(port);
+            portEl.classList.toggle("sched-waiting", st === "waiting");
+            portEl.classList.toggle("sched-forced", st === "forced");
+            portEl.classList.toggle("sched-open", this._schedPort === n);
+            const iconEl = portEl.querySelector(".sched-icon");
+            if (iconEl) {
+                iconEl.className = `sched-icon ${st}`;
+                iconEl.innerHTML = this._schedIcon(st);
+                iconEl.title = st === "none" ? "" : this._t("sched_state_" + st);
+            }
+            const note = portEl.querySelector(".port-note");
+            if (note) {
+                const sc = st === "waiting" ? this._schedOf("p" + n) : null;
+                note.textContent = st === "waiting" ? this._t("sched_note_waiting").replace("{time}", sc.startV) : st === "forced" ? this._t("sched_note_forced") : "";
+            }
+        }
+        this._renderSchedPop();
+        this._renderQuiet();
+    }
+    /** Re-render a popup only while nobody is typing in one of its fields. */ _editing(el) {
+        const active = this.shadowRoot?.activeElement;
+        return !!(active && el.contains(active) && active.matches("input[type=time]"));
+    }
+    _renderSchedPop() {
+        const root = this.shadowRoot;
+        const pop = root?.querySelector(".sched-pop");
+        if (!pop) return;
+        const n = this._schedPort;
+        const port = n ? this._entities.ports[n] : null;
+        if (!n || !this._schedSupported(port)) {
+            const card = root.querySelector(".adapter-card");
+            if (card) card.style.paddingBottom = "";
+            pop.hidden = true;
+            pop.innerHTML = "";
+            this._schedPopHtml = null;
+            return;
+        }
+        if (!pop.hidden && pop.dataset.port === String(n) && this._editing(pop)) return;
+        const st = this._schedState(port);
+        const sc = this._schedOf("p" + n);
+        let action = "";
+        if (st === "waiting" && sc.force) action = `<button class="sched-btn force" data-sched="p${n}" data-act="force-on">
+          <ha-icon icon="mdi:hand-back-right-outline"></ha-icon>${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_force_on"))}</button>
+        <span class="sched-hint">${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_force_hint"))}</span>`;
+        else if (st === "forced" && sc.force) action = `<button class="sched-btn back" data-sched="p${n}" data-act="force-off">
+          <ha-icon icon="mdi:clock-outline"></ha-icon>${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_force_off"))}</button>
+        <span class="sched-hint">${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_back_hint"))}</span>`;
+        const html = `
+      <div class="sched-head">
+        <div class="sched-title">
+          <span class="sched-name">${(0, $b724747388f32094$export$a1a11b095f88289a)(port.label)} \xb7 ${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_output"))}</span>
+          ${this._schedChip(st, sc)}
+        </div>
+        <button class="sched-close" data-act="close" title="${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_close"))}"
+          aria-label="${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("sched_close"))}"><ha-icon icon="mdi:close"></ha-icon></button>
+      </div>
+      ${(0, $6770c3493bdef5a7$export$c042bcc40faacfc)((k)=>this._t(k), {
+            key: "p" + n,
+            on: sc.on,
+            start: sc.startV,
+            end: sc.endV,
+            days: sc.daysV,
+            labels: {
+                toggle: this._t("sched_toggle"),
+                times: this._t("sched_window"),
+                a: this._t("sched_on_at"),
+                b: this._t("sched_off_at")
+            }
+        })}
+      ${action ? `<div class="sched-actions">${action}</div>` : ""}`;
+        // Only touch the DOM when something changed, so a click is never lost
+        // to a re-render between mousedown and mouseup.
+        if (pop.hidden || pop.dataset.port !== String(n) || this._schedPopHtml !== html) {
+            pop.dataset.port = String(n);
+            pop.innerHTML = html;
+            this._schedPopHtml = html;
+        }
+        pop.hidden = false;
+        this._placeSchedPop(pop, n);
+    }
+    _placeSchedPop(pop, n) {
+        const card = this.shadowRoot.querySelector(".adapter-card");
+        const tile = this.shadowRoot.querySelector(`[data-port="${n}"]`);
+        if (!card || !tile) return;
+        const c = card.getBoundingClientRect();
+        const t = tile.getBoundingClientRect();
+        const w = pop.offsetWidth;
+        const h = pop.offsetHeight;
+        const centre = t.left - c.left + t.width / 2;
+        const left = Math.max(12, Math.min(c.width - w - 12, centre - w / 2));
+        pop.style.left = `${left}px`;
+        pop.style.setProperty("--caret", `${centre - left}px`);
+        // The card clips its content (ha-card overflow: hidden), so the popup
+        // must stay inside it: below the tile if it fits, else above, else
+        // grow the card at the bottom until it fits below.
+        const gap = 10, margin = 12;
+        const below = t.bottom - c.top + gap;
+        const height = c.height - (parseFloat(card.style.paddingBottom) || 0);
+        const above = t.top - c.top - gap - h;
+        let top = below, up = false, pad = 0;
+        if (below + h + margin > height) {
+            if (above >= margin) {
+                top = above;
+                up = true;
+            } else pad = below + h + margin - height;
+        }
+        pop.classList.toggle("up", up);
+        pop.style.top = `${top}px`;
+        card.style.paddingBottom = pad > 0 ? `${Math.ceil(pad)}px` : "";
+    }
+    _renderQuiet() {
+        const host = this.shadowRoot?.querySelector(".quiet-host");
+        if (!host) return;
+        const { main: main } = this._entities;
+        const btn = this.shadowRoot.querySelector(".sound-btn");
+        if (!this._schedShown() || !main.quiet_hours) {
+            host.innerHTML = "";
+            this._quietHtml = null;
+            btn?.classList.remove("quiet");
+            return;
+        }
+        const sc = this._schedOf("q");
+        const now = sc.on && (0, $6770c3493bdef5a7$export$cc285f638b0bf87c)(sc.startV, sc.endV, sc.daysV);
+        if (btn) {
+            btn.classList.toggle("quiet", now);
+            const iconEl = btn.querySelector(".sound-btn-icon");
+            if (now && iconEl) iconEl.setAttribute("icon", "mdi:bell-sleep-outline");
+        }
+        if (this._editing(host)) return;
+        const html = `
+      <div class="quiet-sep"></div>
+      <div class="quiet-title"><ha-icon icon="mdi:bell-sleep-outline"></ha-icon>${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("quiet_hours"))}
+        ${now ? `<span class="sched-chip forced">${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("quiet_now"))}</span>` : ""}</div>
+      ${(0, $6770c3493bdef5a7$export$c042bcc40faacfc)((k)=>this._t(k), {
+            key: "q",
+            on: sc.on,
+            start: sc.startV,
+            end: sc.endV,
+            days: sc.daysV,
+            labels: {
+                toggle: this._t("quiet_toggle"),
+                times: this._t("quiet_time"),
+                a: this._t("quiet_from"),
+                b: this._t("quiet_to")
+            }
+        })}
+      <span class="sched-hint">${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("quiet_hint"))}</span>`;
+        if (host.innerHTML === "" || this._quietHtml !== html) {
+            host.innerHTML = html;
+            this._quietHtml = html;
+        }
+    }
+    _bindSchedules(card, soundWrap) {
+        if (this._entities?.type !== "adapter") return;
+        const open = (n)=>{
+            this._schedPort = this._schedPort === n ? null : n;
+            this._schedUpdate();
+        };
+        card.querySelectorAll("[data-sched-port]").forEach((el)=>{
+            const n = Number(el.dataset.schedPort);
+            el.addEventListener("click", (e)=>{
+                e.stopPropagation();
+                open(n);
+            });
+            el.addEventListener("keydown", (e)=>{
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    open(n);
+                }
+            });
+        });
+        // Close the port popup on a click elsewhere in the card.
+        card.addEventListener("click", (e)=>{
+            const pop = card.querySelector(".sched-pop");
+            if (this._schedPort && pop && !pop.contains(e.target)) {
+                this._schedPort = null;
+                this._schedUpdate();
+            }
+        });
+        card.addEventListener("click", (e)=>{
+            const el = e.target.closest("[data-act]");
+            if (!el || el.matches("input")) return;
+            e.stopPropagation();
+            this._schedAction(el);
+        });
+        card.addEventListener("change", (e)=>{
+            const el = e.target.closest("input[data-act]");
+            if (el) this._schedAction(el);
+        });
+    }
+    _schedAction(el) {
+        const act = el.dataset.act;
+        if (act === "close") {
+            this._schedPort = null;
+            this._schedUpdate();
+            return;
+        }
+        const sc = this._schedOf(el.dataset.sched || "");
+        const call = (domain, service, data)=>this._hass.callService(domain, service, data);
+        if (act === "toggle" && sc.sw) call("switch", el.checked ? "turn_on" : "turn_off", {
+            entity_id: sc.sw
+        });
+        else if ((act === "start" || act === "end") && el.value) {
+            const eid = act === "start" ? sc.start : sc.end;
+            if (eid) call("time", "set_value", {
+                entity_id: eid,
+                time: `${el.value}:00`
+            });
+        } else if (act === "day" && sc.sw) {
+            const day = el.dataset.day;
+            const days = sc.daysV.includes(day) ? sc.daysV.filter((d)=>d !== day) : [
+                ...sc.daysV,
+                day
+            ];
+            if (!days.length) return; // at least one day; a schedule without days runs once only
+            days.sort((a, b)=>(0, $6770c3493bdef5a7$export$ecc24ef5795d74f8).indexOf(a) - (0, $6770c3493bdef5a7$export$ecc24ef5795d74f8).indexOf(b));
+            el.classList.toggle("sel"); // instant feedback until the state arrives
+            call("isdt_air_ble", "set_schedule", {
+                entity_id: sc.sw,
+                days: days
+            });
+        } else if (act === "force-on" && sc.force) call("switch", "turn_on", {
+            entity_id: sc.force
+        });
+        else if (act === "force-off" && sc.force) call("switch", "turn_off", {
+            entity_id: sc.force
+        });
     }
     _adapterUpdateDynamic() {
         const root = this.shadowRoot;
@@ -1090,8 +1612,8 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         const pct = totalMax ? Math.min(100, totalW / totalMax * 100) : 0;
         const R = 36;
         const C = 2 * Math.PI * R;
-        this._setField(root, "total-w", `${totalW.toFixed(0)}<small>W</small>`);
-        this._setField(root, "load-pct", totalMax ? `${pct.toFixed(0)} %` : "\u2013");
+        this._setField(root, "total-w", `${this._fmt(totalW, 0)}<small>W</small>`);
+        this._setField(root, "load-pct", totalMax ? `${this._fmt(pct, 0)} %` : "\u2013");
         const loadBar = root.querySelector('[data-field="load-bar"]');
         if (loadBar) loadBar.style.width = `${pct}%`;
         const fg = root.querySelector(".fg-ring");
@@ -1131,16 +1653,23 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             const v = this._num(port?.voltage, 0);
             const a = this._num(port?.current, 0);
             const wEl = portEl.querySelector(".port-watts");
-            if (wEl) wEl.innerHTML = `${w.toFixed(1)}<small>W</small>`;
+            if (wEl) wEl.innerHTML = `${this._fmt(w, 1)}<small>W</small>`;
             const viSpans = portEl.querySelectorAll(".port-vi span");
             if (viSpans.length >= 2) {
-                viSpans[0].textContent = `${v.toFixed(2)} V`;
-                viSpans[1].textContent = `${a.toFixed(2)} A`;
+                viSpans[0].textContent = `${this._fmt(v, 2)} V`;
+                viSpans[1].textContent = `${this._fmt(a, 2)} A`;
             }
             // Protocol badge only exists for USB-C ports (see _portHTML).
             const badgeEl = portEl.querySelector(".proto-badge");
             if (badgeEl) {
-                const badge = this._protoBadge(port);
+                // "OFF" would be wrong for a port the schedule holds off (it has a
+                // note instead) and for a forced port (it is on, just unloaded).
+                const sst = this._schedState(port);
+                let badge = this._protoBadge(port, state);
+                if ((sst === "waiting" || sst === "forced") && badge.cls === "off") badge = {
+                    label: "",
+                    cls: "none"
+                };
                 badgeEl.className = `proto-badge proto-${badge.cls}`;
                 badgeEl.textContent = badge.label;
             }
@@ -1151,6 +1680,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             if (barFill) barFill.style.width = `${barPct}%`;
         }
         this._setField(root, "active-count", `${activeCount} / 8`);
+        this._schedUpdate();
     }
     _navigateToDevice() {
         const deviceId = this._config?.device_id;
@@ -1172,15 +1702,15 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         const iV = this._num(main.input_voltage);
         const iA = this._num(main.input_current);
         const tA = this._num(main.total_charging_current);
-        const iW = (iV * iA).toFixed(1);
+        const iW = this._fmt(iV * iA, 1);
         const beep = this._st(main.beep, "off") === "on";
         const connected = this._st(main.connected, "off") === "on";
         return `
       <div class="header">
         <div class="header-top">
           <div class="header-title">
-            ${customTitle ? `<span class="title-text">${customTitle}</span>` : `<span class="isdt-logo">ISDT</span>`}
-            ${showModel && model ? `<span class="model-name">${model}</span>` : ""}
+            ${customTitle ? `<span class="title-text">${(0, $b724747388f32094$export$a1a11b095f88289a)(customTitle)}</span>` : `<span class="isdt-logo">ISDT</span>`}
+            ${showModel && model ? `<span class="model-name">${(0, $b724747388f32094$export$a1a11b095f88289a)(model)}</span>` : ""}
           </div>
           <div class="header-icons">
             <svg class="conn-icon ${connected ? "" : "disconnected"}" viewBox="0 0 24 24" fill="currentColor" stroke="none"
@@ -1199,13 +1729,13 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
           </div>
         </div>
         <div class="header-stats">
-          <div class="stat"><span class="stat-value" data-field="input-v">${iV.toFixed(1)}<small>V</small></span><span class="stat-label">${this._t("header_input")}</span></div>
+          <div class="stat"><span class="stat-value" data-field="input-v">${this._fmt(iV, 1)}<small>V</small></span><span class="stat-label">${this._t("header_input")}</span></div>
           <div class="stat-div"></div>
-          <div class="stat"><span class="stat-value" data-field="input-a">${iA.toFixed(2)}<small>A</small></span><span class="stat-label">${this._t("header_current")}</span></div>
+          <div class="stat"><span class="stat-value" data-field="input-a">${this._fmt(iA, 2)}<small>A</small></span><span class="stat-label">${this._t("header_current")}</span></div>
           <div class="stat-div"></div>
           <div class="stat"><span class="stat-value" data-field="input-w">${iW}<small>W</small></span><span class="stat-label">${this._t("header_power")}</span></div>
           <div class="stat-div"></div>
-          <div class="stat"><span class="stat-value" data-field="total-a">${tA.toFixed(2)}<small>A</small></span><span class="stat-label">${this._t("header_total_charge")}</span></div>
+          <div class="stat"><span class="stat-value" data-field="total-a">${this._fmt(tA, 2)}<small>A</small></span><span class="stat-label">${this._t("header_total_charge")}</span></div>
         </div>
       </div>`;
     }
@@ -1288,11 +1818,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         <div class="battery-pct">
           <span class="pct-num" ${pctStyle}>${Math.round(pct)}</span><span class="pct-sym" ${symStyle}>%</span>${isCharging ? `<ha-icon icon="mdi:lightning-bolt" class="charging-bolt" ${boltStyle}></ha-icon>` : ""}
         </div>`;
-            if (btypeLabel) center += `<span class="btype-label" data-entity="${e?.battery_type || ""}">${btypeLabel}</span>`;
+            if (btypeLabel) center += `<span class="btype-label" data-entity="${e?.battery_type || ""}">${(0, $b724747388f32094$export$a1a11b095f88289a)(btypeLabel)}</span>`;
         }
         const badgeStyle = accentColor ? `style="color:${accentColor}"` : "";
         return `
-      <div class="battery-slot ${status}" data-slot="${slot}">
+      <div class="battery-slot ${(0, $b724747388f32094$export$a1a11b095f88289a)(status)}" data-slot="${slot}">
         <div class="battery-shell">
           <div class="battery-body" data-entity="${e?.capacity || ""}" ${bodyStyle ? `style="${bodyStyle}"` : ""}>
             <div class="battery-fill" style="${fillStyle}">
@@ -1301,7 +1831,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
             </div>
             <div class="battery-content">
               <span class="slot-badge">${slot}</span>
-              <span class="status-badge ${status}" data-entity="${e?.status || ""}" ${badgeStyle}>${this._t("status_" + status)}</span>
+              <span class="status-badge ${(0, $b724747388f32094$export$a1a11b095f88289a)(status)}" data-entity="${e?.status || ""}" ${badgeStyle}>${(0, $b724747388f32094$export$a1a11b095f88289a)(this._t("status_" + status))}</span>
               ${center}
             </div>
           </div>
@@ -1309,12 +1839,12 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
         </div>
         <div class="battery-info ${isEmpty ? "hidden" : ""}">
           <div class="slot-vi">
-            <span data-entity="${e?.output_voltage || ""}"><ha-icon icon="mdi:flash"></ha-icon>${vol.toFixed(2)} V</span>
-            <span data-entity="${e?.charging_current || ""}"><ha-icon icon="mdi:current-dc"></ha-icon>${cur.toFixed(3)} A</span>
+            <span data-entity="${e?.output_voltage || ""}"><ha-icon icon="mdi:flash"></ha-icon>${this._fmt(vol, 2)} V</span>
+            <span data-entity="${e?.charging_current || ""}"><ha-icon icon="mdi:current-dc"></ha-icon>${this._fmt(cur, 3)} A</span>
           </div>
           ${isActive ? `
             <div class="slot-session">
-              <span class="time-val" data-entity="${e?.charge_time || ""}" ${isCharging ? `data-since="${since || ""}"` : ""}><ha-icon icon="mdi:timer-outline"></ha-icon>${timeStr}</span>
+              <span class="time-val" data-entity="${e?.charge_time || ""}" ${isCharging ? `data-since="${(0, $b724747388f32094$export$a1a11b095f88289a)(since)}"` : ""}><ha-icon icon="mdi:timer-outline"></ha-icon>${timeStr}</span>
               <span class="session-energy">${this._sessionText(e)}</span>
             </div>` : ""}
         </div>
@@ -1370,9 +1900,12 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
                 soundWrap?.classList.remove("open");
             });
         });
+        this._bindSchedules(card, soundWrap);
         card.querySelectorAll("[data-entity]").forEach((el)=>{
             if (!el.dataset.entity) return;
             if (el.classList.contains("sound-btn")) return; // handled above
+            // A tap on a port with a schedule opens its popup instead.
+            if (el.closest("[data-sched-port]")) return;
             el.addEventListener("click", (e)=>{
                 e.stopPropagation();
                 const ev = new Event("hass-more-info", {
@@ -1761,7 +2294,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
     .sound-popover {
       position: absolute; top: calc(100% + 6px); right: 0;
       display: none;
-      flex-direction: row; gap: 2px; padding: 4px;
+      flex-direction: column; gap: 2px; padding: 4px;
       background: var(--ha-card-background, var(--card-background-color, #fff));
       border: 1px solid var(--divider-color, #e0e0e0);
       border-radius: 10px;
@@ -1769,6 +2302,131 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
       z-index: 10;
     }
     .sound-wrap.open .sound-popover { display: flex; }
+    .sound-opts { display: flex; flex-direction: row; gap: 2px; }
+    .sound-btn.quiet { color: #7e57c2; opacity: 0.9; }
+
+    /* \u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550} MASS2 schedules \u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550} */
+    .adapter-card { position: relative; }
+    .port[data-sched-port]:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
+    .sched-icon { display: inline-flex; }
+    .sched-icon ha-icon { --mdc-icon-size: 14px; }
+    .sched-icon.on { color: var(--secondary-text-color); }
+    .sched-icon.waiting { color: #b7862b; }
+    .sched-icon.forced { color: #7e57c2; }
+    .port-note { font-size: 10.5px; font-weight: 600; min-height: 0; margin-bottom: 6px; }
+    .port-note:empty { display: none; }
+    .port.sched-waiting {
+      opacity: 1;
+      border-style: dashed; border-color: #d9a441;
+      background: rgba(255, 179, 0, 0.12);
+    }
+    .port.sched-waiting .port-watts { color: var(--disabled-text-color, #bdbdbd); }
+    .port.sched-waiting .port-vi { display: none; }
+    .port.sched-waiting .port-note { color: #b7862b; }
+    .port.sched-forced { border-color: #7e57c2; box-shadow: inset 0 0 0 1px #7e57c2; }
+    .port.sched-forced .port-note { color: #7e57c2; }
+    .port.sched-forced.off, .port.sched-forced.idle { opacity: 1; }
+    .port.sched-forced.off .port-vi { display: none; }
+    .port.sched-open { box-shadow: 0 0 0 2px var(--primary-color, #03a9f4); }
+
+    .sched-pop {
+      position: absolute; z-index: 6;
+      width: min(360px, calc(100% - 24px)); box-sizing: border-box;
+      padding: 12px 14px 14px;
+      background: var(--ha-card-background, var(--card-background-color, #fff));
+      border: 1px solid var(--divider-color, #e0e0e0);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .sched-pop[hidden] { display: none; }
+    .sched-pop::before {
+      content: ''; position: absolute; top: -7px; left: var(--caret, 50%);
+      width: 12px; height: 12px;
+      background: var(--ha-card-background, var(--card-background-color, #fff));
+      border-left: 1px solid var(--divider-color, #e0e0e0);
+      border-top: 1px solid var(--divider-color, #e0e0e0);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .sched-pop.up::before {
+      top: auto; bottom: -7px;
+      border-left: none; border-top: none;
+      border-right: 1px solid var(--divider-color, #e0e0e0);
+      border-bottom: 1px solid var(--divider-color, #e0e0e0);
+    }
+    .sched-head { display: flex; align-items: flex-start; gap: 8px; }
+    .sched-title { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .sched-name { font-weight: 700; font-size: 14px; }
+    .sched-close {
+      margin-left: auto; flex-shrink: 0; background: none; border: none; cursor: pointer;
+      color: var(--secondary-text-color); padding: 2px; border-radius: 6px; display: flex;
+    }
+    .sched-close:hover { background: var(--secondary-background-color); }
+    .sched-close ha-icon { --mdc-icon-size: 18px; }
+    .sched-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    }
+    .sched-chip ha-icon { --mdc-icon-size: 13px; }
+    .sched-chip.on { background: rgba(76,175,80,0.15); color: #2e7d32; }
+    .sched-chip.waiting { background: rgba(255,179,0,0.16); color: #9a6f1f; }
+    .sched-chip.forced { background: rgba(126,87,194,0.15); color: #7e57c2; }
+    .sched-chip.none { background: var(--secondary-background-color); color: var(--secondary-text-color); }
+    .sched-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sched-row.sched-disabled { opacity: 0.45; pointer-events: none; }
+    .sched-lab { font-size: 12px; color: var(--secondary-text-color); width: 64px; flex-shrink: 0; }
+    .sched-pairs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; }
+    .sched-pair { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .sched-tl { font-size: 11px; color: var(--secondary-text-color); }
+    .sched-time {
+      font-family: ui-monospace, 'Roboto Mono', monospace; font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      background: var(--secondary-background-color, rgba(0,0,0,0.04));
+      color: var(--primary-text-color);
+      border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px;
+      padding: 4px 6px; color-scheme: light dark;
+    }
+    .sched-toggle { position: relative; width: 34px; height: 20px; flex-shrink: 0; }
+    .sched-toggle input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .sched-toggle span {
+      position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+      background: var(--disabled-text-color, #bdbdbd); transition: background 0.2s;
+    }
+    .sched-toggle span::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 50%; background: #fff;
+      transition: transform 0.2s;
+    }
+    .sched-toggle input:checked + span { background: var(--primary-color, #03a9f4); }
+    .sched-toggle input:checked + span::after { transform: translateX(14px); }
+    .sched-toggle input:focus-visible + span { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
+    .day-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+    .day-chip {
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+      border: 1px solid var(--divider-color, #e0e0e0);
+      background: var(--secondary-background-color, rgba(0,0,0,0.04));
+      color: var(--secondary-text-color); font-size: 11px; font-weight: 700; padding: 0;
+    }
+    .day-chip.sel { background: var(--primary-color, #03a9f4); border-color: var(--primary-color, #03a9f4); color: #fff; }
+    .sched-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sched-btn {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 600;
+    }
+    .sched-btn ha-icon { --mdc-icon-size: 16px; }
+    .sched-btn.force { background: #7e57c2; color: #fff; border: none; }
+    .sched-btn.back {
+      background: var(--secondary-background-color); color: var(--primary-text-color);
+      border: 1px solid var(--divider-color, #e0e0e0);
+    }
+    .sched-hint { font-size: 11px; color: var(--secondary-text-color); line-height: 1.4; }
+    .quiet-host { width: min(320px, 80vw); display: flex; flex-direction: column; gap: 8px; padding: 0 6px; }
+    .quiet-host:empty { display: none; }
+    .quiet-sep { height: 1px; background: var(--divider-color, #e0e0e0); margin: 4px -6px 2px; }
+    .quiet-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .quiet-title ha-icon { --mdc-icon-size: 16px; color: #7e57c2; }
+    .quiet-host .sched-lab { width: 44px; }
+    .quiet-host .sched-hint { padding-bottom: 6px; }
     .sound-opt {
       background: transparent; border: none; cursor: pointer;
       padding: 6px 8px; border-radius: 6px;
@@ -1860,6 +2518,7 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
     .proto-pd   { background: rgba(255,152,0,0.15);  color: #ff9800; }
     .proto-fast { background: rgba(171,71,188,0.15); color: #ab47bc; }
     .proto-off  { background: transparent;           color: var(--disabled-text-color); }
+    .proto-none { display: none; }
 
     .port-watts {
       font-family: ui-monospace, 'Roboto Mono', monospace;
@@ -1941,8 +2600,11 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
 
     .cells-grid { display: grid; gap: 4px; }
     .cell-cell {
-      background: rgba(255,255,255,0.7);
-      border: 1px solid rgba(0,0,0,0.07);
+      /* Theme-aware: a fixed white chip put the light dark-theme text on
+         a light background. */
+      background: var(--card-background-color, #fff);
+      background: color-mix(in srgb, var(--card-background-color, #fff) 70%, transparent);
+      border: 1px solid var(--divider-color, rgba(0,0,0,0.07));
       border-radius: 6px;
       padding: 16px 4px;
       text-align: center;
@@ -1981,6 +2643,10 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
       align-items: center; justify-content: center;
       gap: 4px; text-align: center;
     }
+    /* In the pack tile the badge sits in the info column above the
+       percentage. Absolute top-right overlapped the number whenever the
+       column was not taller than the badge plus the number (no cells). */
+    .pack-info .status-badge { position: static; white-space: nowrap; }
     .pack-pct {
       display: flex; align-items: baseline; line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -2059,6 +2725,460 @@ class $9a3262f48b2f355e$export$fda68d6dc0a4d865 extends HTMLElement {
 
 
 
+/**
+ * ISDT BattAir Card – overview of all BattAir packs and plugins.
+ *
+ * Finds every isdt_air_ble device with BattAir entities (translation keys
+ * "battair_*") and shows one compact line per pack: name, cells, capacity,
+ * average cell voltage and charge level. Problems replace the sub line in
+ * red, every active warning gets its own icon. Packs that are out of range
+ * stay in the list with the time they were last heard.
+ */ 
+
+const $309cd1a055a0ccab$export$8b990d5e24cdbf9 = "isdt-battair-card";
+const $309cd1a055a0ccab$var$PREFIX = "battair_";
+const $309cd1a055a0ccab$var$SORTS = [
+    "name",
+    "charge",
+    "last_seen"
+];
+// Temperature outside this range counts as a problem (°C). The sensor reports
+// in the unit set in Home Assistant, so °F is converted before comparing.
+const $309cd1a055a0ccab$var$TEMP_LOW = 5;
+const $309cd1a055a0ccab$var$TEMP_HIGH = 45;
+const $309cd1a055a0ccab$var$BAD = new Set([
+    "unavailable",
+    "unknown",
+    "",
+    undefined,
+    null
+]);
+function $309cd1a055a0ccab$export$d0c0f9837c20bb42(hass, entityId) {
+    const entity = hass?.entities?.[entityId];
+    return entity?.platform === "isdt_air_ble" && typeof entity.translation_key === "string" && entity.translation_key.startsWith($309cd1a055a0ccab$var$PREFIX);
+}
+class $309cd1a055a0ccab$export$dad56d593e92344c extends HTMLElement {
+    constructor(){
+        super();
+        this.attachShadow({
+            mode: "open"
+        });
+        this._hass = null;
+        this._config = {};
+        this._lastKey = null;
+        this._tick = null;
+    }
+    static getStubConfig() {
+        return {};
+    }
+    static getConfigForm() {
+        // The editor gets no hass here: read the user's language from the
+        // Home Assistant root element so the labels follow it.
+        const labels = {
+            title: "battair_config_title",
+            sort: "battair_config_sort",
+            hide_unavailable: "battair_config_hide_unavailable",
+            show_cycles: "battair_config_show_cycles"
+        };
+        const h = (0, $b724747388f32094$export$9fb280befa7ef4fc)();
+        return {
+            computeLabel: (schema)=>labels[schema.name] ? (0, $d8078e452c66bdbe$export$625550452a3fa3ec)((0, $b724747388f32094$export$9fb280befa7ef4fc)(), labels[schema.name]) : undefined,
+            schema: [
+                {
+                    name: "title",
+                    selector: {
+                        text: {}
+                    }
+                },
+                {
+                    name: "sort",
+                    selector: {
+                        select: {
+                            mode: "dropdown",
+                            options: $309cd1a055a0ccab$var$SORTS.map((value)=>({
+                                    value: value,
+                                    label: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, `battair_sort_${value}`)
+                                }))
+                        }
+                    }
+                },
+                {
+                    name: "hide_unavailable",
+                    selector: {
+                        boolean: {}
+                    }
+                },
+                {
+                    name: "show_cycles",
+                    selector: {
+                        boolean: {}
+                    }
+                }
+            ]
+        };
+    }
+    setConfig(config) {
+        this._config = {
+            ...config || {}
+        };
+        this._lastKey = null;
+        if (this._hass) this._render();
+    }
+    set hass(hass) {
+        this._hass = hass;
+        this._render();
+    }
+    connectedCallback() {
+        // Relative "last seen" times age without a state change.
+        this._tick = setInterval(()=>{
+            this._lastKey = null;
+            this._render();
+        }, 60000);
+    }
+    disconnectedCallback() {
+        clearInterval(this._tick);
+        this._tick = null;
+    }
+    getCardSize() {
+        return 2 + Math.max(1, this._packCount || 0);
+    }
+    getGridOptions() {
+        return {
+            columns: 12,
+            min_columns: 6
+        };
+    }
+    /* ── Data ───────────────────────────────────────────── */ _findPacks(hass) {
+        const byDevice = {};
+        for (const [entityId, entity] of Object.entries(hass.entities || {})){
+            if (entity.platform !== "isdt_air_ble") continue;
+            const tk = entity.translation_key;
+            if (typeof tk !== "string" || !tk.startsWith($309cd1a055a0ccab$var$PREFIX)) continue;
+            if (!entity.device_id) continue;
+            (byDevice[entity.device_id] ||= {})[tk.slice($309cd1a055a0ccab$var$PREFIX.length)] = entityId;
+        }
+        return Object.entries(byDevice).map(([deviceId, ids])=>{
+            const dev = hass.devices?.[deviceId] || {};
+            const st = (key)=>ids[key] ? hass.states[ids[key]] : undefined;
+            const val = (key)=>{
+                const s = st(key)?.state;
+                return $309cd1a055a0ccab$var$BAD.has(s) ? null : s;
+            };
+            const num = (key)=>{
+                const v = parseFloat(val(key));
+                return Number.isFinite(v) ? v : null;
+            };
+            const charge = st("battery");
+            const available = !!charge && charge.state !== "unavailable";
+            const lastSeen = val("last_seen");
+            return {
+                deviceId: deviceId,
+                ids: ids,
+                name: dev.name_by_user || dev.name || deviceId,
+                // The card is titled BattAir already; "BattAir 4S 1300 mAh 88AD" reads
+                // as "4S 1300 mAh 88AD" in the list. Pack names from the advertisement
+                // are cut to 16 characters, so "BattAi-3s-..." counts as well.
+                label: (dev.name_by_user || dev.name || deviceId).replace(/^(BattAir?[\s-]+)+/i, "") || dev.name || deviceId,
+                plugin: (dev.model || "").toLowerCase().includes("plugin"),
+                available: available,
+                charge: num("battery"),
+                voltage: num("voltage"),
+                cell: num("cell_voltage_avg"),
+                temperature: num("temperature"),
+                temperatureUnit: st("temperature")?.attributes?.unit_of_measurement || "\xb0C",
+                cycles: num("cycles"),
+                cells: num("cells"),
+                capacity: num("capacity"),
+                type: val("battery_type"),
+                lastSeen: lastSeen ? new Date(lastSeen) : null,
+                lowCell: val("cell_voltage_low") === "on",
+                errorLog: val("error_log") === "on",
+                storage: val("storage_discharge") === "on",
+                transport: val("transport_mode") === "on"
+            };
+        });
+    }
+    _sortPacks(packs) {
+        const sort = $309cd1a055a0ccab$var$SORTS.includes(this._config.sort) ? this._config.sort : "name";
+        const rank = (p)=>!p.available ? 2 : this._hasProblem(p) ? 0 : 1;
+        const byName = (a, b)=>a.label.localeCompare(b.label, undefined, {
+                numeric: true,
+                sensitivity: "base"
+            });
+        return packs.sort((a, b)=>{
+            const r = rank(a) - rank(b);
+            if (r) return r;
+            if (sort === "charge" && a.charge !== b.charge) return (a.charge ?? 101) - (b.charge ?? 101);
+            if (sort === "last_seen" && +a.lastSeen !== +b.lastSeen) return (+b.lastSeen || 0) - (+a.lastSeen || 0);
+            return byName(a, b);
+        });
+    }
+    /** Active warnings of a pack, problems (red) first. */ _warnings(p) {
+        if (!p.available) return [];
+        const h = this._hass;
+        const w = [];
+        if (p.errorLog) w.push({
+            cls: "error",
+            icon: "mdi:alert-circle",
+            text: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_error_log"),
+            entity: p.ids.error_log
+        });
+        if (p.lowCell) w.push({
+            cls: "error",
+            icon: "mdi:battery-alert-variant-outline",
+            entity: p.ids.cell_voltage_low,
+            text: p.cell != null ? `${(0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_low_cell")} \xb7 ${this._fmt(p.cell, 2)} V` : (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_low_cell")
+        });
+        const celsius = p.temperature == null ? null : p.temperatureUnit === "\xb0F" ? (p.temperature - 32) * 5 / 9 : p.temperature;
+        if (celsius != null && (celsius < $309cd1a055a0ccab$var$TEMP_LOW || celsius > $309cd1a055a0ccab$var$TEMP_HIGH)) w.push({
+            cls: "error",
+            icon: "mdi:thermometer-alert",
+            entity: p.ids.temperature,
+            text: `${(0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_temperature_alert")} \xb7 ${this._fmt(p.temperature, 0)} ${p.temperatureUnit}`
+        });
+        if (p.storage) w.push({
+            cls: "info",
+            icon: "mdi:battery-arrow-down-outline",
+            text: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_storage"),
+            entity: p.ids.storage_discharge
+        });
+        if (p.transport) w.push({
+            cls: "muted",
+            icon: "mdi:truck-outline",
+            text: (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_transport"),
+            entity: p.ids.transport_mode
+        });
+        return w;
+    }
+    _hasProblem(p) {
+        return this._warnings(p).some((w)=>w.cls === "error");
+    }
+    /* ── Formatting ─────────────────────────────────────── */ _lang() {
+        return (0, $b724747388f32094$export$ae08705376f8038d)(this._hass);
+    }
+    _fmt(value, digits) {
+        if (value == null) return "\u2014";
+        return (0, $b724747388f32094$export$f5dd818bff069720)(this._hass, value, digits);
+    }
+    _ago(date) {
+        if (!date || isNaN(+date)) return (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(this._hass, "battair_never_seen");
+        const seconds = Math.round((date - Date.now()) / 1000);
+        const rtf = new Intl.RelativeTimeFormat(this._lang(), {
+            numeric: "auto"
+        });
+        const abs = Math.abs(seconds);
+        if (abs < 60) return rtf.format(0, "minute");
+        if (abs < 3600) return rtf.format(Math.round(seconds / 60), "minute");
+        if (abs < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
+        return rtf.format(Math.round(seconds / 86400), "day");
+    }
+    _color(charge) {
+        // Same thresholds and colours as the charge level in the charger card.
+        if (charge == null) return null;
+        if (charge <= 20) return {
+            fill: "#ff5555",
+            deep: "#cc2222",
+            glow: "rgba(255,85,85,0.45)",
+            shadow: "rgba(255,85,85,0.12)"
+        };
+        if (charge < 75) return {
+            fill: "#ff9955",
+            deep: "#cc6622",
+            glow: "rgba(255,153,85,0.45)",
+            shadow: "rgba(255,153,85,0.12)"
+        };
+        if (charge < 90) return {
+            fill: "#aad400",
+            deep: "#779200",
+            glow: "rgba(170,212,0,0.45)",
+            shadow: "rgba(170,212,0,0.12)"
+        };
+        return {
+            fill: "#37c871",
+            deep: "#1a8a4a",
+            glow: "rgba(55,200,113,0.45)",
+            shadow: "rgba(55,200,113,0.12)"
+        };
+    }
+    /* ── Render ─────────────────────────────────────────── */ _render() {
+        if (!this._hass) return;
+        let packs = this._findPacks(this._hass);
+        const total = packs.length;
+        const online = packs.filter((p)=>p.available);
+        if (this._config.hide_unavailable) packs = online.slice();
+        packs = this._sortPacks(packs);
+        this._packCount = packs.length;
+        const key = JSON.stringify([
+            this._config,
+            this._lang(),
+            this._hass.locale?.number_format,
+            total,
+            packs
+        ]);
+        if (key === this._lastKey) return;
+        this._lastKey = key;
+        const h = this._hass;
+        const warnings = online.filter((p)=>this._hasProblem(p)).length;
+        const away = total - online.length;
+        const charges = online.map((p)=>p.charge).filter((c)=>c != null);
+        const avg = charges.length ? Math.round(charges.reduce((a, b)=>a + b, 0) / charges.length) : null;
+        const stat = (value, unit, label, cls = "")=>`<div class="stat ${cls}"><span class="stat-value">${value}${unit ? `<small>${unit}</small>` : ""}</span><span class="stat-label">${label}</span></div>`;
+        const stats = [
+            stat(total, "", (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_stat_packs")),
+            stat(avg ?? "\u2014", avg != null ? "%" : "", (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_stat_avg")),
+            stat(warnings, "", (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_stat_warnings"), warnings ? "warn" : ""),
+            stat(away, "", (0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_stat_away"))
+        ].join('<div class="stat-div"></div>');
+        const title = this._config.title ? `<span class="title-text">${(0, $b724747388f32094$export$a1a11b095f88289a)(this._config.title)}</span>` : `<span class="isdt-logo">ISDT</span><span class="model-name">BattAir</span>`;
+        const rows = packs.length ? packs.map((p)=>this._row(p)).join("") : `<div class="empty">${(0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, total ? "battair_all_hidden" : "battair_empty")}</div>`;
+        this.shadowRoot.innerHTML = `
+      <style>${this._css()}</style>
+      <ha-card>
+        <div class="header">
+          <div class="header-title">${title}</div>
+          ${total ? `<div class="header-stats">${stats}</div>` : ""}
+        </div>
+        <div class="list">${rows}</div>
+      </ha-card>`;
+        this.shadowRoot.querySelectorAll("[data-entity]").forEach((el)=>{
+            if (!el.dataset.entity) return;
+            el.addEventListener("click", (e)=>{
+                e.stopPropagation();
+                const ev = new Event("hass-more-info", {
+                    bubbles: true,
+                    composed: true
+                });
+                ev.detail = {
+                    entityId: el.dataset.entity
+                };
+                this.dispatchEvent(ev);
+            });
+        });
+    }
+    _row(p) {
+        const h = this._hass;
+        const warn = this._warnings(p);
+        const errors = warn.filter((w)=>w.cls === "error");
+        const color = p.available ? this._color(p.charge) : null;
+        const pct = color ? Math.max(3, Math.min(100, p.charge)) : 0;
+        let sub;
+        if (!p.available) sub = `<div class="sub" data-entity="${p.ids.last_seen || ""}">${(0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_last_seen")} ${(0, $b724747388f32094$export$a1a11b095f88289a)(this._ago(p.lastSeen))}</div>`;
+        else if (errors.length) sub = `<div class="sub err" data-entity="${errors[0].entity || ""}">${(0, $b724747388f32094$export$a1a11b095f88289a)(errors.map((w)=>w.text).join(" \xb7 "))}</div>`;
+        else {
+            const spec = [];
+            if (p.cells != null) spec.push(`${p.cells}S`);
+            if (p.capacity != null) spec.push(`${this._fmt(p.capacity, 0)} mAh`);
+            if (p.cell != null) spec.push(`\xd8 ${this._fmt(p.cell, 2)} V`);
+            if (this._config.show_cycles && p.cycles != null) spec.push(`${this._fmt(p.cycles, 0)} ${(0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, p.cycles === 1 ? "battair_cycle" : "battair_cycles")}`);
+            sub = `<div class="sub" data-entity="${p.ids.cell_voltage_avg || ""}">${(0, $b724747388f32094$export$a1a11b095f88289a)(spec.join(" \xb7 "))}</div>`;
+        }
+        const icons = p.available ? warn.map((w)=>`<ha-icon class="${w.cls}" icon="${w.icon}" title="${(0, $b724747388f32094$export$a1a11b095f88289a)(w.text)}" data-entity="${w.entity || ""}"></ha-icon>`).join("") : `<ha-icon class="muted" icon="mdi:bluetooth-off" title="${(0, $b724747388f32094$export$a1a11b095f88289a)((0, $d8078e452c66bdbe$export$625550452a3fa3ec)(h, "battair_stat_away"))}" data-entity="${p.ids.last_seen || ""}"></ha-icon>`;
+        const pctHTML = p.available && p.charge != null ? `${Math.round(p.charge)}<small>%</small>` : `<span class="dash">\u{2013}</span>`;
+        return `
+      <div class="line ${p.available ? "" : "off"} ${errors.length ? "problem" : ""}">
+        <div class="who">
+          <div class="name" title="${(0, $b724747388f32094$export$a1a11b095f88289a)(p.name)}" data-entity="${p.ids.battery || ""}">${(0, $b724747388f32094$export$a1a11b095f88289a)(p.label)}</div>
+          ${sub}
+        </div>
+        <div class="bar" data-entity="${p.ids.battery || ""}"><div class="bar-fill" style="width:${pct}%;${color ? `background:${color.fill}` : ""}"></div></div>
+        <div class="pct" data-entity="${p.ids.battery || ""}">${pctHTML}</div>
+        <div class="icons">${icons}</div>
+      </div>`;
+    }
+    _css() {
+        return `
+    :host {
+      --isdt-error: #ef5350;
+      --isdt-done: #42a5f5;
+    }
+    ha-card {
+      background: var(--ha-card-background, var(--card-background-color, #fff));
+      color: var(--primary-text-color, #212121);
+      border-radius: var(--ha-card-border-radius, 12px);
+      border: 1px solid var(--ha-card-border-color, var(--divider-color, #e0e0e0));
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    /* Header, as in the charger card */
+    .header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--divider-color, #e0e0e0);
+    }
+    .header-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; }
+    .isdt-logo {
+      font-weight: 800; font-size: 18px; letter-spacing: 2.5px;
+      color: var(--primary-color, #03a9f4);
+    }
+    .title-text {
+      font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .model-name { font-size: 13px; font-weight: 500; color: var(--secondary-text-color, #727272); }
+    .header-stats {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--secondary-background-color, rgba(0,0,0,0.04));
+      border-radius: 10px; padding: 10px 6px; margin-top: 14px;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+    .stat-value {
+      font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+      color: var(--primary-text-color); line-height: 1.2;
+    }
+    .stat-value small { font-size: 10px; font-weight: 400; color: var(--secondary-text-color); margin-left: 2px; }
+    .stat.warn .stat-value { color: var(--isdt-error); }
+    .stat-label {
+      font-size: 9px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--secondary-text-color); margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+    .stat-div { width: 1px; height: 24px; background: var(--divider-color); }
+
+    /* Pack list: one compact line per pack */
+    .list { padding: 4px 0 8px; }
+    .empty { padding: 12px 20px; color: var(--secondary-text-color); font-size: 14px; }
+    .line {
+      display: grid; grid-template-columns: minmax(0, 1fr) 26% 44px 40px;
+      align-items: center; gap: 10px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--divider-color, #e0e0e0);
+    }
+    .line:last-child { border-bottom: none; }
+    .line.off { opacity: 0.5; }
+    [data-entity]:not([data-entity=""]) { cursor: pointer; }
+    .who { min-width: 0; }
+    .name {
+      font-size: 13px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sub {
+      font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sub.err { color: var(--isdt-error); font-weight: 600; }
+    .bar {
+      height: 8px; border-radius: 4px 2px 2px 4px; overflow: hidden;
+      background: var(--secondary-background-color, rgba(0,0,0,0.06));
+    }
+    .bar-fill { height: 100%; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pct { text-align: right; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pct small { font-size: 10px; font-weight: 500; color: var(--secondary-text-color); }
+    .pct .dash { color: var(--disabled-text-color, #bdbdbd); }
+    .icons { display: flex; justify-content: flex-end; gap: 2px; }
+    .icons ha-icon { --mdc-icon-size: 18px; }
+    .icons .error { color: var(--isdt-error); }
+    .icons .info { color: var(--isdt-done); }
+    .icons .muted { color: var(--secondary-text-color); }
+    @container (max-width: 360px) {
+      .header { padding: 14px 14px 12px; }
+      .header-stats { padding: 8px 4px; }
+      .line { grid-template-columns: minmax(0, 1fr) 18% 40px 40px; gap: 8px; padding: 8px 12px; }
+    }
+    `;
+    }
+}
+
+
 const $5b8472df96c6a1cc$var$TAG = "isdt-charger-card";
 const $5b8472df96c6a1cc$var$BANNER_ID = "isdt-charger-card-outdated-banner";
 // Custom elements can only be defined once, so when two copies of the card are
@@ -2114,6 +3234,8 @@ if ($5b8472df96c6a1cc$var$winner) {
         getEntitySuggestion: (hass, entityId)=>{
             const entity = hass.entities?.[entityId];
             if (!entity || entity.platform !== "isdt_air_ble") return null;
+            // BattAir packs get their own overview card.
+            if ((0, $309cd1a055a0ccab$export$d0c0f9837c20bb42)(hass, entityId)) return null;
             let deviceId = entity.device_id;
             const parentId = hass.devices?.[deviceId]?.via_device_id;
             if (parentId && hass.devices?.[parentId]) deviceId = parentId;
@@ -2126,6 +3248,24 @@ if ($5b8472df96c6a1cc$var$winner) {
         }
     });
     console.info(`%c ISDT-AIR-CARD %c v${(0, $8ee5ce714273e53b$export$d5e7ce6d07daf10f)} [${(0, $8ee5ce714273e53b$export$9b657414b7dffe40)}] `, "color:#4caf50;background:#222;font-weight:bold;padding:2px 6px;border-radius:3px 0 0 3px", "color:#e1e1e1;background:#444;padding:2px 6px;border-radius:0 3px 3px 0");
+}
+// The BattAir overview is registered on its own, so an outdated copy of the
+// charger card that won the race above does not keep it from loading.
+if (!customElements.get((0, $309cd1a055a0ccab$export$8b990d5e24cdbf9))) {
+    customElements.define((0, $309cd1a055a0ccab$export$8b990d5e24cdbf9), (0, $309cd1a055a0ccab$export$dad56d593e92344c));
+    window.customCards = window.customCards || [];
+    window.customCards.push({
+        type: (0, $309cd1a055a0ccab$export$8b990d5e24cdbf9),
+        name: "ISDT BattAir Card",
+        description: "Overview of all ISDT BattAir packs and plugins: charge level, voltage and warnings",
+        preview: true,
+        documentationURL: "https://github.com/mtheli/isdt_air_ble#battair-card",
+        getEntitySuggestion: (hass, entityId)=>(0, $309cd1a055a0ccab$export$d0c0f9837c20bb42)(hass, entityId) ? {
+                config: {
+                    type: `custom:${0, $309cd1a055a0ccab$export$8b990d5e24cdbf9}`
+                }
+            } : null
+    });
 }
 
 

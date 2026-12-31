@@ -5,7 +5,8 @@ name: Sync upstream releases
 # C4 Air charge settings), runs the tests and publishes a fork release
 # "<upstream tag>-rw.1" that the Home Assistant Marketplace offers as update.
 # On a merge conflict or failing tests nothing is published and an issue is
-# opened instead.
+# opened instead. While that issue is open, the scheduled runs skip the
+# release; start the workflow by hand to try again.
 
 on:
   schedule:
@@ -54,6 +55,9 @@ jobs:
           if gh release view "$fork_tag" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             echo "Upstream $tag is already released here as $fork_tag."
             echo "new=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"Upstream sync failed for $tag\"" --json number -q length)" != "0" ]; then
+            echo "::notice::Upstream $tag already failed, see the open issue. Skipping."
+            echo "new=false" >> "$GITHUB_OUTPUT"
           else
             echo "New upstream release: $tag"
             echo "new=true" >> "$GITHUB_OUTPUT"
@@ -70,22 +74,31 @@ jobs:
           if git merge-base --is-ancestor "refs/upstream/$tag" HEAD; then
             echo "Already contains $tag."
           elif ! git merge --no-ff --no-edit -m "Merge upstream release $tag" "refs/upstream/$tag"; then
+            # Version and translation keys next to each other: merge by key.
+            git diff --name-only --diff-filter=U -- '*.json' | while read -r file; do
+              if python3 .github/scripts/merge_json.py "$file"; then git add "$file"; fi
+            done
             git diff --name-only --diff-filter=U > conflicts.txt
-            git merge --abort
-            echo "failed=conflict" >> "$GITHUB_OUTPUT"
-            exit 1
+            if [ -s conflicts.txt ]; then
+              git merge --abort
+              echo "failed=conflict" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            git commit --no-edit
           fi
 
       - uses: actions/setup-python@v5
         if: steps.upstream.outputs.new == 'true'
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Run the tests
         id: tests
         if: steps.upstream.outputs.new == 'true'
         run: |
-          pip install --quiet pytest
+          pip install --quiet pytest homeassistant
+          python .github/scripts/ha_requirements.py > ha-requirements.txt
+          pip install --quiet -r ha-requirements.txt
           python -m pytest -q 2>&1 | tee pytest.txt
           test "${PIPESTATUS[0]}" -eq 0
 
@@ -110,6 +123,8 @@ jobs:
             gh release view "$tag" --repo "$UPSTREAM" --json body -q .body
           } > notes.md
           gh release create "$fork_tag" --target master --title "$fork_tag" --notes-file notes.md
+          gh issue list --state open --search "in:title \"Upstream sync failed for\"" --json number -q '.[].number' \
+            | xargs -r -I{} gh issue close {} --comment "Published as $fork_tag."
 
       - name: Report a failed sync
         if: failure() && steps.upstream.outputs.new == 'true'

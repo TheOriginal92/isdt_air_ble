@@ -1,14 +1,14 @@
 # ISDT Air BLE – Home Assistant Integration
 
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-listed-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![GitHub Release](https://img.shields.io/github/v/release/mtheli/isdt_air_ble)](https://github.com/mtheli/isdt_air_ble/releases)
 [![License: MIT](https://img.shields.io/github/license/mtheli/isdt_air_ble)](LICENSE)
 
 Custom Home Assistant integration for **ISDT chargers** and the **MASS2** USB power adapter with Bluetooth Low Energy (BLE) connectivity. Communicates directly with the device via a persistent BLE connection — no cloud, no app required.
 
-Supports the **C4 Air** (6-channel charger), **A8 Air** (8-channel charger), **Air 8** (1S–8S LiPo balance charger), and **MASS2** (8-port USB adapter).
+Supports round-cell chargers (**C4 Air**, **A8 Air**), the **NP2 Air** camera battery charger, LiPo balance chargers (**Air 8**, **K2 Air**, **K4**) and the USB power adapters **MASS2** and **Power 200 / 200H / 200X**. **BattAir** smart packs and plugins are read from their Bluetooth broadcasts, without a connection (beta).
 
-![Device Overview](images/device_overview.png)
+<a href="images/device_overview.png"><img src="images/device_overview.png" alt="Device Overview" width="880"></a>
 
 ---
 
@@ -19,12 +19,14 @@ Supports the **C4 Air** (6-channel charger), **A8 Air** (8-channel charger), **A
 - [Features](#features)
   - [Chargers (C4 Air, A8 Air)](#chargers-c4-air-a8-air)
   - [MASS2 USB Adapter](#mass2-usb-adapter)
+  - [BattAir packs and plugins](#battair-packs-and-plugins)
 - [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Setup](#setup)
 - [Configuration](#configuration)
 - [Blueprints](#blueprints)
   - [Charging Completion](#charging-completion)
+- [Sending a capture](#sending-a-capture)
 - [BLE Protocol](#ble-protocol)
 - [Related Projects](#related-projects)
 
@@ -39,9 +41,39 @@ type: custom:isdt-charger-card
 device_id: <your-device-id>
 ```
 
-![ISDT Charger Card](images/lovelace_card.png)
+| Light theme | Dark theme |
+| :---: | :---: |
+| <a href="images/lovelace_card.png"><img src="images/lovelace_card.png" alt="ISDT Charger Card" width="414"></a> | <a href="images/lovelace_card_dark.png"><img src="images/lovelace_card_dark.png" alt="ISDT Charger Card, dark theme" width="414"></a> |
 
-> **Upgrading from the standalone card?** The card was previously installed separately from [isdt_air_card](https://github.com/mtheli/isdt_air_card). If that copy is still installed, remove it: in HACS remove *ISDT Charger Card* (this also removes the dashboard resource), or delete the manually added resource under *Settings → Dashboards → Resources*. A leftover standalone copy can shadow the bundled, up-to-date card; the integration raises a repair issue if it finds one. Your dashboards keep working unchanged, the card type stays `custom:isdt-charger-card`. Card development continues in that repository; releases ship here.
+For the MASS2 the same card shows total power and load, plus one tile per USB port with power, voltage, current and the negotiated protocol (PD) on the USB-C ports:
+
+| Light theme | Dark theme |
+| :---: | :---: |
+| <a href="images/mass2_card.png"><img src="images/mass2_card.png" alt="ISDT Charger Card for the MASS2" width="414"></a> | <a href="images/mass2_card_dark.png"><img src="images/mass2_card_dark.png" alt="ISDT Charger Card for the MASS2, dark theme" width="414"></a> |
+
+Clicking a USB-C tile opens the port's schedule. The tiles show the schedule state: a clock while it runs, a dashed border with the next on time while the port waits, a hand while it is forced on. The speaker icon in the header holds the buzzer volume and the quiet hours.
+
+| Port schedule | Quiet hours |
+| :---: | :---: |
+| <a href="images/mass2_schedule.png"><img src="images/mass2_schedule.png" alt="Port schedule popup of the MASS2 card" width="414"></a> | <a href="images/mass2_quiet_hours.png"><img src="images/mass2_quiet_hours.png" alt="Quiet hours in the sound popover of the MASS2 card" width="414"></a> |
+| <a href="images/mass2_schedule_dark.png"><img src="images/mass2_schedule_dark.png" alt="Port schedule popup of the MASS2 card, dark theme" width="414"></a> | <a href="images/mass2_quiet_hours_dark.png"><img src="images/mass2_quiet_hours_dark.png" alt="Quiet hours in the sound popover of the MASS2 card, dark theme" width="414"></a> |
+
+### BattAir card
+
+A second card, `custom:isdt-battair-card`, lists all BattAir packs and plugins on one card, one line per pack. Packs with a problem (error log, low cell voltage, temperature below 5 °C or above 45 °C) move to the top with the problem in red; storage discharge and transport mode show as icons. Packs that are out of range stay in the list with the time they were last seen. It finds the packs by itself, no configuration needed: add **ISDT BattAir Card** from the dashboard card picker (it is also suggested when you add a card for a BattAir entity), or in YAML:
+
+```yaml
+type: custom:isdt-battair-card
+# optional:
+title: Flight packs
+sort: name            # name | charge | last_seen
+hide_unavailable: false
+show_cycles: false
+```
+
+<a href="images/battair_card.png"><img src="images/battair_card.png" alt="ISDT BattAir Card" width="500"></a>
+
+> **Upgrading from the standalone card?** The card was previously installed separately from [isdt_air_card](https://github.com/mtheli/isdt_air_card). If that copy is still installed, remove it: remove *ISDT Charger Card* in the Marketplace (in HACS before Home Assistant 2026.11; this also removes the dashboard resource), or delete the manually added resource under *Settings → Dashboards → Resources*. A leftover standalone copy can shadow the bundled, up-to-date card; the integration raises a repair issue if it finds one. Your dashboards keep working unchanged, the card type stays `custom:isdt-charger-card`. Card development continues in that repository; releases ship here.
 
 ## Tested Models
 
@@ -56,13 +88,15 @@ device_id: <your-device-id>
 | **LiPo balance chargers** | | |
 | [Air 8](https://www.isdt.co/air8.html?lang=en) (1S–8S, single channel) | :white_check_mark: | Community ([#2](https://github.com/mtheli/isdt_air_ble/issues/2)) |
 | [K2 Air](https://www.isdt.co/k2air.html?lang=en) (2 × 1S–6S) | :white_check_mark: | Community ([#3](https://github.com/mtheli/isdt_air_ble/issues/3)) |
-| [K4](https://www.isdt.co/k4.html?lang=en) (2 × 1S–8S) | *not yet tested* | In progress ([#11](https://github.com/mtheli/isdt_air_ble/issues/11)) |
+| [K4](https://www.isdt.co/k4.html?lang=en) (2 × 1S–8S) | *not yet tested* | Supported since v0.13.4 ([#11](https://github.com/mtheli/isdt_air_ble/issues/11)) |
 | [608PD](https://www.isdt.co/608pd.html?lang=en) | *not yet tested* | — |
 | **USB power adapters** | | |
 | [MASS2](https://www.isdt.co/mass2.html?lang=en) (8 USB ports) | :white_check_mark: | Maintainer |
 | [Power 200 / 200H / 200X](https://www.isdt.co/power200.html?lang=en) (wireless pad + 4 USB ports) | :white_check_mark: | Community ([#5](https://github.com/mtheli/isdt_air_ble/issues/5), 200H) |
+| **Smart battery packs** | | |
+| BattAir packs and BattAir Plugin (BAP2/4/6) | :white_check_mark: (beta) | Community ([#15](https://github.com/mtheli/isdt_air_ble/issues/15), captures) |
 
-Other BLE-enabled ISDT devices using the same protocol may also work. The integration auto-detects the model from the Bluetooth advertisement and creates one sub-device per slot or port (6 for the C4 Air, 8 for the A8 Air, 2 for the NP2 Air, 1 pack with per-cell voltages for the Air 8, 8 USB ports for the MASS2), with only the entities the model supports. If your model works, please [let me know](https://github.com/mtheli/isdt_air_ble/issues) so I can add it to the list!
+Other BLE-enabled ISDT devices using the same protocol may also work. The integration auto-detects the model from the Bluetooth advertisement and creates one sub-device per slot or port (6 for the C4 Air, 8 for the A8 Air, 2 for the NP2 Air, 1 pack with per-cell voltages for the Air 8, 2 for the K2 Air and K4, 8 USB ports for the MASS2, the wireless pad and 4 USB ports for the Power 200), with only the entities the model supports. If your model works, please [let me know](https://github.com/mtheli/isdt_air_ble/issues) so I can add it to the list! If your model is listed but an entity shows a wrong value or is missing, a [capture](#sending-a-capture) helps to find out why.
 
 ---
 
@@ -105,7 +139,7 @@ Other BLE-enabled ISDT devices using the same protocol may also work. The integr
 | Charging Since | Timestamp | Charge start time (live-updating) |
 | Battery Type | Text | Detected chemistry (LiPo, NiMH, LiFe, etc.) |
 | Internal Resistance | mOhm | Battery internal resistance |
-| Cell 1–16 Voltage | Voltage (V) | Individual cell voltages (C4 Air only, disabled by default) |
+| Cell 1–16 Voltage | Voltage (V) | Individual cell voltages with the cell's internal resistance as attribute, on the balance chargers (Air 8, K2 Air, K4) |
 | Charge Current Setting | Current (A), diagnostic | Charge current set for the slot, as the charger reports it; 0 = automatic (C4 Air only) |
 | Cut-off Setting | mV, diagnostic | Full-charge cut-off set for the slot, raw (the -dV delta for NiMH/NiCd); 0 = default for the chemistry (C4 Air only) |
 | Capacity Limit Setting | mAh, diagnostic | Capacity limit set for the slot, 0 = no limit (C4 Air only) |
@@ -165,6 +199,9 @@ inserted: on an empty slot the charger kept only some values. Tested on firmware
 | Signal Strength | RSSI (dBm) | BLE signal strength (disabled by default) |
 | Beep | Switch | Toggle the buzzer for USB events |
 | Volume | Select | Buzzer volume — low / medium / high |
+| Quiet hours | Switch, config | Mute the buzzer in a daily time window |
+| Quiet hours start / end | Time, config | Window of the quiet hours |
+| Quiet hours days | Select, config | `every_day`, `weekdays`, `weekend`; other combinations show as `custom` |
 
 **Per USB port (sub-device):**
 
@@ -176,21 +213,82 @@ inserted: on an empty slot the charger kept only some values. Tested on firmware
 | Power | Power (W) | Current power draw |
 | Protocol | Enum | Charging protocol (`None`, `USB PD`, `Fast Charge`) |
 
+**Per USB-C port, C1–C6 only:**
+
+| Entity | Type | Description |
+|--------|------|-------------|
+| Scheduled output | Switch, config | Power the port only in a daily time window |
+| Scheduled output on / off | Time, config | When the port switches on and off |
+| Scheduled output days | Select, config | `every_day`, `weekdays`, `weekend`; other combinations show as `custom` |
+| Force on | Switch | Power the port now although the schedule has it off (available while the schedule is on) |
+| Schedule | Enum | `none`, `on` (inside the window), `waiting` (outside the window), `forced` |
+
+#### Quiet hours and port schedules
+
+The card shows and edits both, see [Lovelace Card](#lovelace-card).
+
+The days select only offers the three presets. For any other combination of days, use the **Set schedule** action
+(`isdt_air_ble.set_schedule`) on the *Quiet hours* switch or on a port's *Scheduled output* switch:
+
+```yaml
+action: isdt_air_ble.set_schedule
+target:
+  entity_id: switch.isdt_mass2_usb_c1_scheduled_output
+data:
+  days: [monday, wednesday, friday]
+  start_time: "07:00"
+  end_time: "22:00"
+  enabled: true
+```
+
+Only `days` is required; times and on/off stay as they are when left out.
+
+How the MASS2 handles the window:
+
+- A start time after the end time runs past midnight. The days are the days the window starts.
+- The same start and end time means the whole day.
+- Force on lasts until the next day starts or the adapter restarts; changing the days keeps it. Switching
+  *Force on* off goes back to the schedule right away (the integration switches the schedule off and on again,
+  the MASS2 has no command for it).
+- Every schedule change is written to the adapter's flash memory, so automations should not change it every few
+  minutes.
+
+### BattAir packs and plugins
+
+BattAir packs and plugins are not paired and not connected. Each one appears under **Discovered** and is set up with a single confirmation; all values come from the broadcast the pack sends about once a second (measurements refresh about once a minute). A pack that has not been heard for 15 to 20 minutes goes unavailable, *Last seen* keeps the time it was last heard.
+
+| Entity | Type | Description |
+|--------|------|-------------|
+| Voltage | Voltage (V) | Pack voltage |
+| Average cell voltage | Voltage (V) | Pack voltage divided by the number of cells |
+| Charge level | Battery (%) | Charge level as the pack reports it |
+| Temperature | Temperature (°C) | Pack temperature |
+| Cycles | Count | Charge cycles |
+| Low average cell voltage | Binary (Problem) | Average cell voltage below 3.0 V (LiPo, LiHV and LiUHV packs) |
+| Error log | Binary (Problem) | The pack has logged errors (over-temperature, over-voltage, over-discharge) |
+| Storage discharge | Binary | The pack is discharging itself to storage voltage |
+| Transport mode | Binary, diagnostic | Transport mode is on |
+| Cells, Capacity, Battery type | diagnostic | Pack configuration |
+| Last seen | Timestamp, diagnostic | Time of the last broadcast |
+| Signal strength | RSSI (dBm), diagnostic | Disabled by default |
+
+Individual cell voltages are not in the broadcast and are not available.
+
 ## Screenshots
 
 | Config Flow | Device Overview | Slot Detail |
 |:-----------:|:---------------:|:-----------:|
-| ![Config Flow](images/config_flow.png) | ![Device Overview](images/device_overview.png) | ![Slot Detail](images/slot_detail.png) |
+| <a href="images/config_flow.png"><img src="images/config_flow.png" alt="Config Flow" width="270"></a> | <a href="images/device_overview.png"><img src="images/device_overview.png" alt="Device Overview" width="270"></a> | <a href="images/slot_detail.png"><img src="images/slot_detail.png" alt="Slot Detail" width="270"></a> |
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
-This integration is available in the **default HACS store** — just click the button below, or search HACS for "ISDT".
+This integration is listed in the Home Assistant **Marketplace**. Click the button below, or go to **Settings → Marketplace** and search for "ISDT". Select **Install** and the setup starts right away, no restart needed.
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mtheli&repository=isdt_air_ble&category=integration)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mtheli&repository=isdt_air_ble&category=integration)
 
-Then restart Home Assistant.
+Requires Home Assistant 2025.1 or newer. On Home Assistant before 2026.11, the button opens the repository in [HACS](https://hacs.xyz/docs/use/) instead. Download it there and restart Home Assistant.
 
 <details>
 <summary>Manual installation</summary>
@@ -221,7 +319,7 @@ The command interval is the pause between two Bluetooth commands while polling. 
 ## Blueprints
 
 Optional Home Assistant automation blueprints for common use cases. They are
-not installed with the integration through HACS; import each one separately
+not installed with the integration through the Marketplace; import each one separately
 into Home Assistant.
 
 ### Charging Completion
@@ -268,6 +366,19 @@ Or import it manually using the following URL:
 https://raw.githubusercontent.com/mtheli/isdt_air_ble/master/blueprints/automation/charging_complete.yaml
 ```
 
+## Sending a capture
+
+For a new model, or when a value looks wrong, a capture of what the device sends helps more than a screenshot. Run the action `isdt_air_ble.capture` while the device is connected (**Developer Tools → Actions**), pick the charger or adapter and, if you like, add a label such as `2 packs charging`. Polling goes on as usual. After 60 seconds (adjustable up to 300) the action saves `isdt_capture_<model>_<label>_<time>.jsonl` in your Home Assistant config folder, ready to attach to an issue.
+
+```yaml
+action: isdt_air_ble.capture
+data:
+  device_id: <your charger>
+  label: 2 packs charging
+```
+
+The file holds the requests the integration sent and the device's answers, plus the model ID from the Bluetooth advertisement. The Bluetooth address, the pairing key and the serial number are replaced.
+
 ## BLE Protocol
 
 The integration communicates directly via BLE — no cloud, no account required. All communication is fully local.
@@ -284,6 +395,8 @@ For a detailed technical description of the BLE protocol including packet format
 ## Related Projects
 
 - [ISDT Charge Utility](https://github.com/DittelHome/ISDT-Charge-Utility) by @DittelHome – standalone Windows/Linux app to monitor and control ISDT Air chargers (C4 Air, A4 Air, A8 Air), including setting charge parameters. Its [PROTOCOL.md](https://github.com/DittelHome/ISDT-Charge-Utility/blob/main/PROTOCOL.md) also documents the write commands.
+- [hass_isdt](https://github.com/pallemannen/hass_isdt) by [@pallemannen](https://github.com/pallemannen) – Home Assistant integration for ISDT chargers connected over USB (N8, N16, N24).
+- [battbench](https://github.com/fashberg/battbench) by [@fashberg](https://github.com/fashberg) – battery test bench for ISDT and SkyRC chargers that tracks each rechargeable cell over its lifetime.
 
 ## Disclaimer
 

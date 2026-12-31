@@ -3,18 +3,19 @@
 import logging
 
 from homeassistant.components.select import SelectEntity
-from homeassistant.const import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .charge_settings import BATTERY_TYPE_OPTIONS, option_from_slot
-from .const import (
-    CONF_ALLOW_BATTERY_TYPE,
-    DOMAIN,
-    AdapterProtocol,
-    DeviceType,
-    supports_charge_settings,
+from .battery_type_select import battery_type_selects
+from .const import DOMAIN, MASS2_SCHEDULE_PORT_COUNT, AdapterProtocol
+from .helpers import main_device_info
+from .mass2_entity import PortScheduleEntity, QuietHoursEntity
+from .mass2_schedule import (
+    DAY_PRESETS,
+    DAYS_CUSTOM,
+    days_list,
+    days_option,
+    with_days,
 )
-from .helpers import main_device_info, slot_device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -28,16 +29,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
     # have the plain alarm-tone switch.
     if coordinator.adapter_protocol == AdapterProtocol.MASS2:
         entities.append(ISDTMASS2VolumeSelect(coordinator))
+        entities.append(ISDTMASS2QuietHoursDaysSelect(coordinator))
+        for port in range(1, MASS2_SCHEDULE_PORT_COUNT + 1):
+            entities.append(ISDTMASS2PortScheduleDaysSelect(coordinator, port))
 
-    if (
-        coordinator.device_type == DeviceType.CHARGER
-        and supports_charge_settings(coordinator.model)
-        and entry.options.get(CONF_ALLOW_BATTERY_TYPE, False)
-    ):
-        entities.extend(
-            ISDTSlotBatteryTypeSelect(coordinator, ch)
-            for ch in range(coordinator.channel_count)
-        )
+    entities.extend(battery_type_selects(coordinator, entry))
 
     async_add_entities(entities)
 
@@ -83,47 +79,68 @@ class ISDTMASS2VolumeSelect(CoordinatorEntity, SelectEntity):
             _LOGGER.error("Failed to set MASS2 volume: %s", err)
 
 
-class ISDTSlotBatteryTypeSelect(CoordinatorEntity, SelectEntity):
-    """Battery type setting of one charger slot (auto or a fixed chemistry).
+class _DaysSelectMixin:
+    """Day presets; "custom" is listed only while the device has another
+    combination (set in the vendor app or with the set_schedule action)."""
 
-    Picking a chemistry keeps the slot's charge current (else the last one
-    set in HA, else a safe default) and capacity limit if it fits, and uses
-    the chemistry's default cut-off. "Auto" hands the slot back to
-    automatic detection.
-    """
+    _attr_icon = "mdi:calendar-week"
 
-    _attr_has_entity_name = True
-    _attr_translation_key = "battery_type_setting"
-    _attr_entity_category = EntityCategory.CONFIG
-    _attr_icon = "mdi:battery-sync"
-    _attr_options = BATTERY_TYPE_OPTIONS
-
-    def __init__(self, coordinator, channel: int):
-        super().__init__(coordinator)
-        self._channel = channel
-        address = coordinator.address
-        self._attr_unique_id = f"{address}_ch{channel}_battery_type_setting"
-        self._attr_device_info = slot_device_info(address, channel + 1, coordinator.model)
-
-    def _slot(self) -> dict | None:
-        return self.coordinator.slot_view(self._channel)
+    def _repeat_value(self) -> int | None:
+        raise NotImplementedError
 
     @property
-    def available(self) -> bool:
-        return self.coordinator.entities_available and option_from_slot(self._slot()) is not None
+    def options(self) -> list[str]:
+        repeat = self._repeat_value()
+        if repeat is not None and days_option(repeat) == DAYS_CUSTOM:
+            return [*DAY_PRESETS, DAYS_CUSTOM]
+        return list(DAY_PRESETS)
 
     @property
     def current_option(self) -> str | None:
-        return option_from_slot(self._slot())
+        repeat = self._repeat_value()
+        return None if repeat is None else days_option(repeat)
 
     @property
-    def extra_state_attributes(self) -> dict | None:
-        slot = self._slot()
-        if not slot or "battery_type" not in slot:
+    def extra_state_attributes(self):
+        repeat = self._repeat_value()
+        return None if repeat is None else {"days": days_list(repeat)}
+
+
+class ISDTMASS2QuietHoursDaysSelect(_DaysSelectMixin, QuietHoursEntity, SelectEntity):
+    """Days of the quiet hours."""
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "quiet_hours_days")
+
+    def _repeat_value(self) -> int | None:
+        if self._settings is None:
             return None
-        # What the charger reports, for slots shown as auto after it
-        # detected a chemistry.
-        return {"reported_battery_type": slot.get("battery_type_str")}
+        return self._settings.get("operationSoundRepeatDay", 0)
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_apply_charge_settings(self._channel, option=option)
+        if option not in DAY_PRESETS:
+            return  # "custom" just shows the current combination
+        await self.coordinator.async_set_mass2_quiet_hours(
+            operationSoundRepeatDay=with_days(self._repeat_value(), DAY_PRESETS[option])
+        )
+        self.async_write_ha_state()
+
+
+class ISDTMASS2PortScheduleDaysSelect(_DaysSelectMixin, PortScheduleEntity, SelectEntity):
+    """Days of one USB-C port's scheduled output."""
+
+    def __init__(self, coordinator, port: int):
+        super().__init__(coordinator, port, "scheduled_output_days")
+
+    def _repeat_value(self) -> int | None:
+        if self._schedule is None:
+            return None
+        return self._schedule["repeat"]
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in DAY_PRESETS:
+            return  # "custom" just shows the current combination
+        await self.coordinator.async_set_mass2_usb_schedule(
+            self._port, repeat=with_days(self._repeat_value(), DAY_PRESETS[option])
+        )
+        self.async_write_ha_state()

@@ -32,6 +32,16 @@ class ChargeSessionAction(StrEnum):
     ANCHOR = "anchor"  # (re)compute the start time from the device counter
     KEEP = "keep"      # keep the timestamp already latched for this session
 
+# Config entry kind. Entries without this key are chargers or adapters.
+CONF_DEVICE_KIND = "device_kind"
+DEVICE_KIND_BATTAIR = "battair"
+
+
+def is_battair_entry(entry) -> bool:
+    """Return True for a BattAir pack or plugin entry."""
+    return entry.data.get(CONF_DEVICE_KIND) == DEVICE_KIND_BATTAIR
+
+
 # Options
 # Pause between two commands of the poll cycle, 100 ms by default. Some
 # chargers skip commands that arrive too close together on a weaker link,
@@ -212,6 +222,13 @@ BALANCE_CHARGER_MODELS = frozenset({"Air 8", "K2 Air", "K4"})
 # duration and battery type, so state 0 alone decides that the slot is empty.
 CAMERA_CHARGER_MODELS = frozenset({"NP2 Air", "LP2 Air"})
 
+# Chargers that send an all-zero ElectricResp cell list: the round-cell
+# chargers (one cell per slot, voltage in output_voltage) and the camera
+# chargers. Verified on C4 Air captures, the others by their slot layout.
+NO_CELL_DATA_MODELS = frozenset(
+    {"C4 Air", "C4 EVO", "A4 Air", "A8 Air"}
+) | CAMERA_CHARGER_MODELS
+
 CAMERA_WORK_STATE_MAP = {
     0: "empty",
     19: "charging",
@@ -291,7 +308,7 @@ MODEL_CHANNEL_COUNT_MAP: dict[str, int] = {
     "A4 Air": 4,
     "K2 Air": 2,  # Two balance channels
     "K4": 2,      # Two balance channels
-    "Air 8": 1,   # Single LiPo pack port (up to 6 cells on one channel)
+    "Air 8": 1,   # Single LiPo pack port (up to 8 cells on one channel)
     "NP2 Air": 2,
     "LP2 Air": 2,
     # Default for most chargers is 6 channels
@@ -345,12 +362,24 @@ def get_channel_count(model: str) -> int:
 
 
 def supports_cell_voltages(model: str) -> bool:
-    """Whether a charger reports per-cell voltages.
+    """Whether a charger can report per-cell voltages.
 
-    The A8 Air charges single round cells per slot and has no balance
-    leads, so it never produces cell-voltage data.
+    The round-cell and camera chargers send the ElectricResp cell list,
+    but all zeros (every C4 Air capture), and the slot voltage is in
+    output_voltage only. Other models keep the cell sensors: the balance
+    chargers fill the list, and for models without a capture yet (X16,
+    608PD, …) there is no evidence either way.
     """
-    return "A8" not in model.upper()
+    return model not in NO_CELL_DATA_MODELS
+
+
+def cell_voltages_enabled_by_default(model: str) -> bool:
+    """Cell sensors are enabled by default where the card needs them.
+
+    The pack tile of the balance chargers is built from the cell sensors.
+    Models without confirmed cell data keep them disabled by default.
+    """
+    return model in BALANCE_CHARGER_MODELS
 
 
 # Round-cell chargers whose WorkState carries the charge settings stored
@@ -412,6 +441,15 @@ def charge_session_action(
 _CHANNEL_UID_RE = re.compile(r"ch(\d+)_(.+)$")
 _SLOT_UID_RE = re.compile(r"slot(\d+)_")
 _CELL_KEY_RE = re.compile(r"cell\d+$")
+
+
+def is_cell_voltage_unique_id(unique_id: str, address: str) -> bool:
+    """Whether a unique_id belongs to a per-cell voltage sensor."""
+    prefix = f"{address}_"
+    if not unique_id.startswith(prefix):
+        return False
+    m = _CHANNEL_UID_RE.match(unique_id[len(prefix):])
+    return bool(m and _CELL_KEY_RE.fullmatch(m.group(2)))
 
 
 def is_stale_charger_unique_id(
@@ -513,9 +551,39 @@ CMD_MASS2_SETTINGS_SET = bytearray([0x12, 0xC8])
 # schedules / alarm clocks would not fire at the right time.
 CMD_MASS2_SET_TIME = bytearray([0x12, 0xCE])
 
+# USB schedules ("scheduled output" per USB-C port, C1..C6).
+# Read:  12 C6 -> 31 C7 + 30 bytes (6 ports x {repeat, on[h,m], off[h,m]})
+# Write: 12 C4 + the same 30 bytes -> 31 C5 01 (ack). The device stores the
+# whole block, so a write always carries all six ports.
+CMD_MASS2_USB_SCHEDULES_REQ = bytearray([0x12, 0xC6])
+CMD_MASS2_USB_SCHEDULES_SET = bytearray([0x12, 0xC4])
+
+# Force a port on while its schedule keeps it off: 12 CC (port | 0x80),
+# port 1-based -> 31 CD 01. The firmware has no matching "off" command; the
+# flag is cleared when the port's schedule is switched off (repeat bit 7
+# cleared in a 12 C4 write), on the next day, or on reboot.
+CMD_MASS2_FORCE_ON = 0xCC
+
 # MASS2 response command bytes
 RESP_MASS2_WORK_STATUS = 0xC3   # WorkStatusResp (8 ports × 7 bytes)
 RESP_MASS2_SETTINGS    = 0xCB   # SettingsResp (21 bytes)
+RESP_MASS2_USB_SCHEDULES = 0xC7  # USB schedules (2 + 30 bytes)
+# One-byte acknowledgements (frame = 31 <cmd> 01)
+RESP_MASS2_ACKS = (0xC5, 0xC9, 0xCD, 0xCF)
+
+# Ports with a schedule (USB-C1..C6; the USB-A ports have none)
+MASS2_SCHEDULE_PORT_COUNT = 6
+
+# Repeat byte shared by the quiet hours, the alarms and the port schedules:
+# bit 7 = enabled, bits 0..6 = Monday..Sunday. Switching off keeps the days.
+MASS2_REPEAT_ENABLED = 0x80
+MASS2_REPEAT_DAYS = 0x7F
+
+# Per-port schedule state (WorkStatus byte +2)
+MASS2_SCHEDULE_STATE_OFF = 0      # no schedule, port always on
+MASS2_SCHEDULE_STATE_ON = 1       # schedule on, inside the window
+MASS2_SCHEDULE_STATE_WAITING = 2  # schedule on, outside the window (port off)
+MASS2_SCHEDULE_STATE_FORCED = 3   # schedule on, forced on
 
 # Frame header byte (byte 0) for normal MASS2 data packets.
 # Verified against MASS2Fragment.onBleByte: `if (bArr[0] != 49)` = 0x31.
@@ -607,6 +675,10 @@ def model_id_from_mfg_data(mfr_data: bytes | None) -> str | None:
     return mfr_data[2:6].hex()
 
 
+# Embedded advertisement names the digit-letter rule below cannot map.
+_ADV_NAME_ALIASES = {"Air8": "Air 8"}
+
+
 def detect_model_from_mfg_data(mfr_data: bytes | None) -> str | None:
     """Best-effort device-model detection from ISDT BLE manufacturer data.
 
@@ -642,4 +714,5 @@ def detect_model_from_mfg_data(mfr_data: bytes | None) -> str | None:
         return None
     # ISDT joins the model line and the product suffix without a space
     # ("K2Air"), but the integration uses spaced names ("K2 Air").
+    name = _ADV_NAME_ALIASES.get(name, name)
     return re.sub(r"(\d)([A-Za-z])", r"\1 \2", name)

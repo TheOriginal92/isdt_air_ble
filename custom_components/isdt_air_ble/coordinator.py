@@ -14,13 +14,13 @@ import uuid
 from collections.abc import Callable
 
 from bleak import BleakClient
-from bleak_retry_connector import establish_connection
+from bleak_retry_connector import clear_cache, establish_connection
 
 from homeassistant.components import bluetooth
 from homeassistant.components.bluetooth import BluetoothCallbackMatcher
 from homeassistant.core import callback
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_call_later
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
@@ -30,6 +30,7 @@ from .const import (
     BIND_STATUS,
     CHAR_UUID_AF01,
     CHAR_UUID_AF02,
+    ISDT_MANUFACTURER_ID,
     CMD_ALARM_TONE_REQ,
     CMD_ALARM_TONE_SET,
     CMD_BIND_REQ,
@@ -37,6 +38,7 @@ from .const import (
     CMD_HARDWARE_INFO_REQ,
     CMD_IR_REQ,
     CMD_MASS2_SETTINGS_REQ,
+    CMD_MASS2_USB_SCHEDULES_REQ,
     CMD_MASS2_WORK_STATUS_REQ,
     CMD_PS200_DC_STATUS_REQ,
     CMD_PS200_WORK_STATUS_REQ,
@@ -51,11 +53,15 @@ from .const import (
     DeviceType,
     MASS2_FRAME_HEADER,
     MASS2_PORT_COUNT,
+    MASS2_REPEAT_ENABLED,
+    MASS2_SCHEDULE_PORT_COUNT,
     PS200_DC_STATUS_CHANNEL_SIZE,
     PS200_WORK_STATUS_CHANNEL_SIZE,
     RESP_ALARM_TONE,
     RESP_BIND,
+    RESP_MASS2_ACKS,
     RESP_MASS2_SETTINGS,
+    RESP_MASS2_USB_SCHEDULES,
     RESP_MASS2_WORK_STATUS,
     RESP_PS200_DC_STATUS,
     RESP_PS200_WORK_STATUS,
@@ -65,14 +71,17 @@ from .const import (
 )
 from .parser import (
     ChargerValueHold,
+    build_mass2_force_on_req,
     build_mass2_set_time_req,
     build_mass2_settings_set_req,
+    build_mass2_usb_schedules_set_req,
     parse_charger_responses,
     clear_empty_slots,
     parse_hardware_info,
     parse_mass2_responses,
     parse_ps200_responses,
 )
+from .capture import CaptureRecorder
 from .watchdog import ResponseStall, ResponseWatchdog
 from .charge_settings import (
     RESP_WORKTASKS,
@@ -88,8 +97,35 @@ _LOGGER = logging.getLogger(__name__)
 _RAW_LOGGER = logging.getLogger(__name__ + ".raw")
 _RAW_LOGGER.setLevel(logging.WARNING)  # silent unless explicitly enabled
 
+_CHAR_SHORT = {CHAR_UUID_AF01: "AF01", CHAR_UUID_AF02: "AF02"}
+
+
+class CaptureBusy(HomeAssistantError):
+    """A capture of this device is already running."""
+
+
+class NotifyAcquired(Exception):
+    """BlueZ refuses to subscribe because the notify is still acquired.
+
+    BlueZ answers StartNotify with NotPermitted "Notify acquired" while an
+    earlier AcquireNotify on the characteristic was never released. That
+    state sits on the BlueZ device object and survives reconnects and Home
+    Assistant restarts, so retrying only repeats the failure (once seen
+    for 13 hours, reconnecting every 10 s). Removing the device from BlueZ
+    drops it.
+    """
+
+
+def _is_notify_acquired(err: BaseException) -> bool:
+    """Return True for BlueZ's NotPermitted "Notify acquired" error."""
+    return "notify acquired" in str(err).lower()
+
 # Backoff limits for reconnection attempts
 _BACKOFF_MIN = 5
+# RemoveDevice attempts per "Notify acquired" episode before giving up on it
+_NOTIFY_ACQUIRED_MAX_REMOVALS = 3
+# Retry a failed hardware info request after this long on a stable link
+_HW_INFO_RETRY = 300.0
 _BACKOFF_MAX = 300
 # Warn once when the device has not advertised for this long, so the gap
 # shows up in the log at the default level.
@@ -187,6 +223,13 @@ def _build_adapter_command_list(protocol: AdapterProtocol) -> list[bytearray]:
 class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
     """Coordinator that keeps a persistent BLE connection to an ISDT device."""
 
+    # Active protocol capture (capture action), None when idle
+    _capture: CaptureRecorder | None = None
+    # Last HardwareInfoResp, so a capture started later can include it
+    _hw_info_raw: bytes | None = None
+    # Set on unload to end a running capture early
+    _capture_stop: asyncio.Event | None = None
+
     def __init__(
         self,
         hass,
@@ -232,6 +275,8 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         self.sw_version: str | None = None
         self.serial_number: str | None = None
         self._hw_info_fetched = False
+        self._hw_info_retry_at = 0.0
+        self._notify_acquired_streak = 0
         self._device_registry_updated = False
 
         # Alarm tone state (charger only)
@@ -286,6 +331,11 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         self._mass2_settings: dict | None = None
         self._mass2_settings_requested = False
 
+        # Cached MASS2 USB-C port schedules (6 entries, cmd 0xC7). Read on
+        # every connect because the vendor app may have changed them.
+        self._mass2_usb_schedules: list[dict] | None = None
+        self._mass2_usb_schedules_requested = False
+
         # Live monitoring
         self._connection_lock = asyncio.Lock()
         self._live_task: asyncio.Task | None = None
@@ -331,6 +381,11 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
     def mass2_settings(self) -> dict | None:
         """Return cached MASS2 device settings (adapter only)."""
         return self._mass2_settings
+
+    @property
+    def mass2_usb_schedules(self) -> list[dict] | None:
+        """Return cached MASS2 USB-C port schedules (adapter only)."""
+        return self._mass2_usb_schedules
 
     @property
     def entities_available(self) -> bool:
@@ -406,6 +461,8 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
     async def async_shutdown(self):
         """Called on unload – cancel live task and disconnect."""
         _LOGGER.info("Shutting down ISDT %s coordinator", self.model)
+        if self._capture_stop is not None:
+            self._capture_stop.set()
         if self._unsub_bluetooth:
             self._unsub_bluetooth()
             self._unsub_bluetooth = None
@@ -543,6 +600,12 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
                 self._begin_stall_grace()
                 await self._disconnect()
                 await asyncio.sleep(cooldown)
+            except NotifyAcquired as err:
+                await self._disconnect()
+                await self._recover_notify_acquired(err)
+                # No growing backoff: removing the device clears the state,
+                # so reconnect as soon as it advertises again.
+                await self._wait_before_reconnect(_BACKOFF_MIN)
             except Exception as err:
                 _LOGGER.warning(
                     "Live monitoring error: %s: %s – waiting %ds before reconnect",
@@ -551,15 +614,69 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
                     backoff,
                 )
                 await self._disconnect()
-                self._device_available.clear()
-                try:
-                    await asyncio.wait_for(
-                        self._device_available.wait(), timeout=backoff
-                    )
-                    _LOGGER.debug("Device advertisement received, reconnecting now")
-                except asyncio.TimeoutError:
-                    pass
+                await self._wait_before_reconnect(backoff)
                 backoff = min(backoff * 2, _BACKOFF_MAX)
+
+    async def _recover_notify_acquired(self, err: NotifyAcquired) -> None:
+        """Remove the device from BlueZ to drop a stale notify acquire.
+
+        clear_cache only sends RemoveDevice, it cannot confirm the removal.
+        If the error persists after a few tries, stop removing the device
+        and keep reconnecting quietly: one warning per episode, not one
+        per attempt.
+        """
+        self._notify_acquired_streak += 1
+        streak = self._notify_acquired_streak
+        if streak <= _NOTIFY_ACQUIRED_MAX_REMOVALS:
+            sent = await clear_cache(self.address)
+            action = (
+                "sent RemoveDevice to BlueZ"
+                if sent
+                else "could not remove the device from BlueZ"
+            )
+        else:
+            action = "not removing the device again"
+        if streak == 1:
+            _LOGGER.warning(
+                "%s: BlueZ still holds an old notification (%s) – %s, "
+                "reconnecting on the next advertisement",
+                self.address,
+                err,
+                action,
+            )
+        elif streak == _NOTIFY_ACQUIRED_MAX_REMOVALS + 1:
+            _LOGGER.warning(
+                "%s: BlueZ still holds an old notification after %d removals "
+                "– restarting Bluetooth on the host may be needed; "
+                "still reconnecting",
+                self.address,
+                _NOTIFY_ACQUIRED_MAX_REMOVALS,
+            )
+        else:
+            _LOGGER.debug(
+                "%s: notify still acquired (attempt %d): %s – %s",
+                self.address,
+                streak,
+                err,
+                action,
+            )
+
+    def _has_write_without_response(self) -> bool:
+        """Return True if a characteristic offers write-without-response."""
+        try:
+            chars = list(self._client.services.characteristics.values())
+        except Exception:  # noqa: BLE001 - no services, no MTU acquire
+            return False
+        return any("write-without-response" in c.properties for c in chars)
+
+    async def _wait_before_reconnect(self, backoff: float) -> None:
+        """Wait up to backoff seconds, or until the device advertises again."""
+        self._device_available.clear()
+        try:
+            await asyncio.wait_for(self._device_available.wait(), timeout=backoff)
+            _LOGGER.debug("Device advertisement received, reconnecting now")
+        except asyncio.TimeoutError:
+            pass
 
     def _next_stall_cooldown(self) -> float:
         """Return the wait before reconnecting and count the stall."""
@@ -604,7 +721,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         started = time.monotonic()
         self._response_event.clear()
         await self._gatt(
-            self._client.write_gatt_char(CHAR_UUID_AF01, cmd, response=False),
+            self._write(CHAR_UUID_AF01, cmd),
             "command write",
         )
 
@@ -632,6 +749,66 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         remaining = min_spacing - (time.monotonic() - started)
         if remaining > 0:
             await asyncio.sleep(remaining)
+
+    def _write(self, char_uuid: str, cmd: bytes | bytearray):
+        """Write a request without response; recorded while a capture runs.
+
+        Recorded before the write is sent: the answer can arrive before the
+        write call returns, and a capture must keep request before answer.
+        """
+        if self._capture is not None:
+            self._capture.write(_CHAR_SHORT[char_uuid], bytes(cmd))
+        return self._client.write_gatt_char(char_uuid, cmd, response=False)
+
+    def _record_notify(self, char_uuid: str, data: bytes) -> None:
+        if self._capture is not None:
+            self._capture.notify(_CHAR_SHORT[char_uuid], bytes(data))
+
+    @property
+    def capture_active(self) -> bool:
+        return self._capture is not None
+
+    async def async_capture(
+        self, duration: float, label: str, integration_version: str | None = None
+    ) -> CaptureRecorder:
+        """Record requests and answers for ``duration`` seconds.
+
+        The live loop keeps running unchanged; the capture only listens.
+        A reconnect during the capture is recorded too (bind, hardware
+        info), with the bind UUID replaced.
+        """
+        if self._capture is not None:
+            raise CaptureBusy
+        service_info = bluetooth.async_last_service_info(
+            self.hass, self.address, connectable=True
+        )
+        mfr_data = None
+        if service_info is not None:
+            mfr_data = service_info.manufacturer_data.get(ISDT_MANUFACTURER_ID)
+        recorder = CaptureRecorder(
+            label=label,
+            model=self.model,
+            model_id=self.model_id,
+            manufacturer_data=mfr_data,
+            channels=self.channel_count,
+            integration_version=integration_version,
+            hardware_info=self._hw_info_raw,
+        )
+        recorder.event("connect", connected=self.connected)
+        self._capture = recorder
+        self._capture_stop = asyncio.Event()
+        try:
+            async with asyncio.timeout(duration):
+                await self._capture_stop.wait()
+            # Stopped by unload or shutdown before the time was up
+            recorder.stopped_early = True
+        except TimeoutError:
+            pass
+        finally:
+            self._capture = None
+            self._capture_stop = None
+        recorder.event("done", connected=self.connected)
+        return recorder
 
     def _on_response(self) -> None:
         """Note that a response arrived (called from notification handlers)."""
@@ -679,17 +856,28 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             self._apply_phantom_filter(parsed_ports)
             parsed = parsed_ports
         elif self.device_type == DeviceType.ADAPTER:
-            parsed_ports, parsed_settings = parse_mass2_responses(responses)
+            parsed_ports, parsed_settings, parsed_schedules = (
+                parse_mass2_responses(responses)
+            )
             if parsed_settings is not None:
                 self._mass2_settings = parsed_settings
                 _LOGGER.debug("MASS2 settings updated from device")
+            if parsed_schedules is not None:
+                self._mass2_usb_schedules = parsed_schedules
+                _LOGGER.debug("MASS2 USB schedules updated from device")
             if parsed_ports is None:
                 # No complete WorkStatus response — keep existing data
                 # instead of overwriting it with empty values. Push current
                 # data anyway so settings entities update.
-                if parsed_settings is not None and self.data:
+                if (
+                    parsed_settings is not None or parsed_schedules is not None
+                ) and self.data:
                     self.async_set_updated_data(self.data)
                 return
+            if parsed_schedules is not None:
+                # Settings-only changes don't alter the port data, so the
+                # change detection would swallow the push.
+                self._last_pushed_data = None
             self._apply_phantom_filter(parsed_ports)
             parsed = parsed_ports
         else:
@@ -700,7 +888,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             self._expire_settings_overlay(parsed)
 
         # Fetch hardware info if not yet done
-        if not self._hw_info_fetched:
+        if not self._hw_info_fetched and time.monotonic() >= self._hw_info_retry_at:
             await self._fetch_hardware_info()
 
         # Update device registry once when hw info is available
@@ -894,16 +1082,30 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             # fragments. The protocol requests MTU=240; under BlueZ
             # we have to trigger negotiation explicitly via _acquire_mtu()
             # (otherwise BlueZ keeps the default 23-byte MTU).
+            #
+            # Only when a characteristic offers write-without-response:
+            # bleak then uses AcquireWrite. Without one it falls back to
+            # AcquireNotify on some notify characteristic (AF02 included),
+            # and if that times out BlueZ keeps the half-done acquire on the
+            # device object; every later subscribe then fails with "Notify
+            # acquired" until the device is removed from BlueZ. Fragmented
+            # frames are reassembled anyway.
             backend = getattr(self._client, "_backend", None)
             if backend is not None and hasattr(backend, "_acquire_mtu"):
-                try:
-                    await self._gatt(backend._acquire_mtu(), "MTU exchange")
-                except ResponseStall:
-                    raise
-                except Exception as err:
-                    _LOGGER.debug("MTU negotiation failed: %s", err)
+                if self._has_write_without_response():
+                    try:
+                        await self._gatt(backend._acquire_mtu(), "MTU exchange")
+                    except ResponseStall:
+                        raise
+                    except Exception as err:
+                        _LOGGER.debug("MTU negotiation failed: %s", err)
+                else:
+                    _LOGGER.debug(
+                        "No write-without-response characteristic, "
+                        "skipping MTU acquire"
+                    )
 
-            mtu = getattr(self._client, "mtu_size", None)
+            mtu = getattr(backend, "_mtu_size", None)
             _LOGGER.debug(
                 "Connected, services available: %d, MTU=%s",
                 len(self._client.services.services),
@@ -912,13 +1114,16 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             # Reset reassembly buffer + settings request flag on every (re)connect
             self._mass2_buffer = bytearray()
             self._mass2_settings_requested = False
+            self._mass2_usb_schedules_requested = False
             self._charger_hold.reset()
+            self._hw_info_retry_at = 0.0
             await asyncio.sleep(1.0)
 
             await self._setup_notifications()
             await self._send_bind_request()
             self._connected = True
             self._clear_stall_grace()
+            self._notify_acquired_streak = 0
             # Push the first cycle after every connect, even when the values
             # equal the last push from before the drop: the entities went
             # unavailable on disconnect and only a push brings them back.
@@ -940,12 +1145,21 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             ):
                 _LOGGER.debug("Sending MASS2 SettingsReq")
                 await self._gatt(
-                    self._client.write_gatt_char(
-                        CHAR_UUID_AF01, CMD_MASS2_SETTINGS_REQ, response=False
-                    ),
+                    self._write(CHAR_UUID_AF01, CMD_MASS2_SETTINGS_REQ),
                     "settings request",
                 )
                 self._mass2_settings_requested = True
+
+            if (
+                self.adapter_protocol == AdapterProtocol.MASS2
+                and not self._mass2_usb_schedules_requested
+            ):
+                _LOGGER.debug("Sending MASS2 USB schedules request")
+                await self._gatt(
+                    self._write(CHAR_UUID_AF01, CMD_MASS2_USB_SCHEDULES_REQ),
+                    "USB schedules request",
+                )
+                self._mass2_usb_schedules_requested = True
 
             # For MASS2 adapters: push current wall-clock time so per-port
             # schedules and alarm clocks fire at the correct times even
@@ -955,6 +1169,10 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             if self.adapter_protocol == AdapterProtocol.MASS2:
                 await self._send_mass2_set_time()
 
+        except NotifyAcquired:
+            # Logged by the live loop, which also clears the BlueZ state.
+            await self._disconnect()
+            raise
         except Exception as err:
             _LOGGER.warning(
                 "Failed to connect to %s: %s: %s",
@@ -996,6 +1214,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
 
         def notification_callback(sender, data):
             _RAW_LOGGER.debug("Notification received (%d bytes): %s", len(data), data.hex(" "))
+            self._record_notify(CHAR_UUID_AF01, data)
             if self.device_type == DeviceType.ADAPTER:
                 self._handle_adapter_notification(data)
             else:
@@ -1090,6 +1309,12 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             elif cmd == RESP_ALARM_TONE:
                 # AlarmToneResp: frame header, cmd word, state byte.
                 expected = 3
+            elif cmd == RESP_MASS2_USB_SCHEDULES:
+                # 6 ports x (repeat, on[h,m], off[h,m])
+                expected = 2 + MASS2_SCHEDULE_PORT_COUNT * 5
+            elif cmd in RESP_MASS2_ACKS:
+                # 31 <cmd> 01 — set/force/time acknowledgements
+                expected = 3
             else:
                 # Unknown cmd word. We don't know the length, so log and
                 # try to find the next frame header.
@@ -1130,6 +1355,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
 
         def af02_callback(sender, data):
             _LOGGER.debug("AF02 bind response (%d bytes): %s", len(data), data.hex(" "))
+            self._record_notify(CHAR_UUID_AF02, data)
             try:
                 bind_response.put_nowait(data)
             except asyncio.QueueFull:
@@ -1151,7 +1377,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             )
             _LOGGER.debug("Sending BindReq on AF02: %s", cmd.hex(" "))
             await self._gatt(
-                self._client.write_gatt_char(CHAR_UUID_AF02, cmd, response=False),
+                self._write(CHAR_UUID_AF02, cmd),
                 "bind request",
             )
 
@@ -1182,6 +1408,8 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         except ResponseStall:
             raise
         except Exception as err:
+            if _is_notify_acquired(err):
+                raise NotifyAcquired(f"bind request: {err}") from err
             _LOGGER.warning("Failed to send bind request: %s", err)
 
         finally:
@@ -1282,7 +1510,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             task_type = 0x01 if enable else 0x00
             cmd = CMD_ALARM_TONE_SET + bytearray([task_type])
             await self._gatt(
-                self._client.write_gatt_char(CHAR_UUID_AF01, cmd, response=False),
+                self._write(CHAR_UUID_AF01, cmd),
                 "alarm tone write",
             )
             self._alarm_tone_on = enable
@@ -1422,7 +1650,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
             cmd = build_mass2_settings_set_req(new_settings)
             _LOGGER.debug("Sending MASS2 SettingsSetReq: %s", cmd.hex(" "))
             await self._gatt(
-                self._client.write_gatt_char(CHAR_UUID_AF01, cmd, response=False),
+                self._write(CHAR_UUID_AF01, cmd),
                 "settings write",
             )
 
@@ -1439,6 +1667,84 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
     async def async_set_mass2_volume(self, value: int) -> None:
         """Set the MASS2 buzzer volume (0=low, 1=medium, 2=high)."""
         await self._async_send_mass2_settings({"volume": value})
+
+    async def async_set_mass2_quiet_hours(self, **updates) -> None:
+        """Update the quiet hours (mute timer) fields.
+
+        Accepts ``operationSoundRepeatDay``, ``openingTime`` and
+        ``closingTime``. All other settings fields are sent unchanged.
+        """
+        await self._async_send_mass2_settings(updates)
+
+    # ------------------------------------------------------------------
+    # MASS2 USB-C port schedules and force-on
+    # ------------------------------------------------------------------
+
+    async def _async_write_mass2_usb_schedules(self, schedules: list[dict]) -> None:
+        """Send the full six-port schedule block (caller holds the lock)."""
+        cmd = build_mass2_usb_schedules_set_req(schedules)
+        _LOGGER.debug("Sending MASS2 USB schedules: %s", cmd.hex(" "))
+        await self._gatt(
+            self._write(CHAR_UUID_AF01, cmd),
+            "USB schedules write",
+        )
+
+    async def async_set_mass2_usb_schedule(self, port: int, **updates) -> None:
+        """Update one USB-C port schedule (port 1..6) and send all six.
+
+        Accepts ``repeat``, ``openingTime`` and ``closingTime``. The other
+        five ports go out exactly as last read from the device.
+        """
+        if self._mass2_usb_schedules is None:
+            raise HomeAssistantError("USB schedules not yet read from the device")
+        if not 1 <= port <= MASS2_SCHEDULE_PORT_COUNT:
+            raise ValueError(f"port must be 1..{MASS2_SCHEDULE_PORT_COUNT}")
+
+        async with self._connection_lock:
+            if not self._client or not self._client.is_connected:
+                raise HomeAssistantError("Not connected")
+            schedules = [dict(s) for s in self._mass2_usb_schedules]
+            schedules[port - 1].update(updates)
+            await self._async_write_mass2_usb_schedules(schedules)
+            self._mass2_usb_schedules = schedules
+            # Switching a schedule off also ends a force-on; the next
+            # WorkStatus brings the new state, until then keep it unknown
+            # rather than stale.
+            self._last_pushed_data = None
+            if self.data:
+                self.async_set_updated_data(self.data)
+
+    async def async_mass2_force_on(self, port: int) -> None:
+        """Force USB-C port 1..6 on while its schedule keeps it off."""
+        async with self._connection_lock:
+            if not self._client or not self._client.is_connected:
+                raise HomeAssistantError("Not connected")
+            cmd = build_mass2_force_on_req(port)
+            _LOGGER.debug("Sending MASS2 force-on: %s", cmd.hex(" "))
+            await self._gatt(
+                self._write(CHAR_UUID_AF01, cmd),
+                "force-on write",
+            )
+
+    async def async_mass2_end_force_on(self, port: int) -> None:
+        """End a force-on on USB-C port 1..6.
+
+        The firmware has no "off" command for force-on; it clears the flag
+        when the port's schedule is switched off. So the schedule is sent
+        once with bit 7 cleared for this port and then restored. Each write
+        is stored in the device flash.
+        """
+        if self._mass2_usb_schedules is None:
+            raise HomeAssistantError("USB schedules not yet read from the device")
+        async with self._connection_lock:
+            if not self._client or not self._client.is_connected:
+                raise HomeAssistantError("Not connected")
+            original = [dict(s) for s in self._mass2_usb_schedules]
+            cleared = [dict(s) for s in original]
+            cleared[port - 1]["repeat"] &= ~MASS2_REPEAT_ENABLED & 0xFF
+            await self._async_write_mass2_usb_schedules(cleared)
+            await asyncio.sleep(0.5)
+            await self._async_write_mass2_usb_schedules(original)
 
     async def _send_mass2_set_time(self) -> None:
         """Push the current local wall-clock time to the device RTC.
@@ -1457,7 +1763,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         cmd = build_mass2_set_time_req(now, offset_hours, is_24h=True)
         try:
             await self._gatt(
-                self._client.write_gatt_char(CHAR_UUID_AF01, cmd, response=False),
+                self._write(CHAR_UUID_AF01, cmd),
                 "set-time write",
             )
             _LOGGER.debug(
@@ -1508,6 +1814,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
 
         def hw_notification_callback(sender, data):
             _LOGGER.debug("AF02 notification (%d bytes): %s", len(data), data.hex(" "))
+            self._record_notify(CHAR_UUID_AF02, data)
             try:
                 hw_response.put_nowait(data)
             except asyncio.QueueFull:
@@ -1524,9 +1831,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
 
             _LOGGER.debug("Sending HardwareInfoReq on AF02: %s", CMD_HARDWARE_INFO_REQ.hex(" "))
             await self._gatt(
-                self._client.write_gatt_char(
-                    CHAR_UUID_AF02, CMD_HARDWARE_INFO_REQ, response=False
-                ),
+                self._write(CHAR_UUID_AF02, CMD_HARDWARE_INFO_REQ),
                 "hardware info request",
             )
 
@@ -1537,6 +1842,7 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
                     len(data),
                     data.hex(" "),
                 )
+                self._hw_info_raw = bytes(data)
                 result = parse_hardware_info(data)
                 if result:
                     self.hw_version, self.sw_version, self.serial_number = result
@@ -1554,6 +1860,11 @@ class ISDTDataUpdateCoordinator(DataUpdateCoordinator):
         except ResponseStall:
             raise
         except Exception as err:
+            if _is_notify_acquired(err):
+                raise NotifyAcquired(f"hardware info: {err}") from err
+            # Retried after the next connect or after _HW_INFO_RETRY,
+            # not on every poll cycle.
+            self._hw_info_retry_at = time.monotonic() + _HW_INFO_RETRY
             _LOGGER.warning("Failed to fetch hardware info: %s", err)
 
         finally:
